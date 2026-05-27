@@ -1,0 +1,51 @@
+[
+    {
+        "id": "8eebadbee45618fa",
+        "type": "change",
+        "z": "e401c5843fe6c8c6",
+        "g": "a0be3a648827d51f",
+        "name": "Store dynamic to flow",
+        "rules": [
+            {
+                "t": "set",
+                "p": "dynamic_data_all",
+                "pt": "flow",
+                "to": "dynamic.data_all",
+                "tot": "global"
+            },
+            {
+                "t": "set",
+                "p": "dynamic_mark_now",
+                "pt": "flow",
+                "to": "dynamic.data_all.mark_now",
+                "tot": "global"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1120,
+        "y": 860,
+        "wires": [
+            [
+                "3f22bd18524e5b41"
+            ]
+        ]
+    },
+    {
+        "id": "3f22bd18524e5b41",
+        "type": "link out",
+        "z": "e401c5843fe6c8c6",
+        "g": "a0be3a648827d51f",
+        "name": "Determine dynamic strategy",
+        "mode": "link",
+        "links": [
+            "495d15118b9701df"
+        ],
+        "x": 1305,
+        "y": 860,
+        "wires": []
+    }
+]

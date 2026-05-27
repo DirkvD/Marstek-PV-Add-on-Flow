@@ -1,0 +1,2116 @@
+[
+    {
+        "id": "800bf6398da69e95",
+        "type": "tab",
+        "label": "Marstek PV Add-on",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "75710737a407c4eb",
+        "type": "group",
+        "z": "800bf6398da69e95",
+        "name": "Triggers",
+        "style": {
+            "label": true,
+            "fill": "#fef3c7",
+            "color": "#92400e",
+            "label-position": "top-left"
+        },
+        "nodes": [
+            "421c124601514e9f",
+            "55b10340ef39b679",
+            "0f30d06725b37ed0",
+            "111a7c575bc7e339",
+            "4b433bed70f43c2c"
+        ],
+        "x": 14,
+        "y": 39,
+        "w": 502,
+        "h": 222
+    },
+    {
+        "id": "d6cf9a4cc4808053",
+        "type": "group",
+        "z": "800bf6398da69e95",
+        "name": "Reads",
+        "style": {
+            "label": true,
+            "fill": "#dbeafe",
+            "color": "#1e3a8a",
+            "label-position": "top-left"
+        },
+        "nodes": [
+            "7f99053d3449f276",
+            "de5a07810fa8b758",
+            "73b8df663b238095",
+            "5dc4aef6512855d0",
+            "cadce937c035b975",
+            "04a9f50c6aefdf7c",
+            "1e4832f51b8cfdb5",
+            "a858dd25a91b1fb1",
+            "6034219294f447ce",
+            "68ba50b7fa7377cd",
+            "e29756e8c1a1fc96",
+            "e9fe4acbdcd31388",
+            "495d15118b9701df",
+            "8ccae6cbefeab6ce"
+        ],
+        "x": 544,
+        "y": 39,
+        "w": 922,
+        "h": 402
+    },
+    {
+        "id": "83f23e304cdc7716",
+        "type": "group",
+        "z": "800bf6398da69e95",
+        "name": "Safety Guard - fase bescherming",
+        "style": {
+            "label": true,
+            "fill": "#fecaca",
+            "color": "#991b1b",
+            "label-position": "top-left"
+        },
+        "nodes": [
+            "44ecd252d61d5d1d",
+            "03701b293c6c5062",
+            "b472090aa59e9081",
+            "5c5ba0ecafa5c414",
+            "02080cdabebf293d",
+            "707d1e2450745e5c",
+            "50e550b8796a563c",
+            "ce534397238f28dc",
+            "59a5a9646dbe23af",
+            "18dc92d2cf28333b",
+            "db4d6966dd5ab499",
+            "649023c1d67848f5",
+            "57a707dc0f8f0166",
+            "b237a3e6a29fd7d6",
+            "54cea1f634688d8b"
+        ],
+        "x": 84,
+        "y": 519,
+        "w": 1382,
+        "h": 322
+    },
+    {
+        "id": "53d1bd32f0d314b6",
+        "type": "group",
+        "z": "800bf6398da69e95",
+        "name": "Router + strategieblokken",
+        "style": {
+            "label": true,
+            "fill": "#e9d5ff",
+            "color": "#581c87",
+            "label-position": "top-left"
+        },
+        "nodes": [
+            "1b60d767a36d615d",
+            "058e42c6cad63035",
+            "8d9402ccc64fea22",
+            "8701a149a3361772",
+            "23a744b24ceb0b21",
+            "4f390ba1f1192305",
+            "9759ab1526c35d85",
+            "6bbd6029e84642c8",
+            "fd614b883bf3743e",
+            "01d6dcb4d533b411",
+            "9b8002a320c194fd",
+            "bc2eb18033df1863",
+            "0c374443533936ce",
+            "125f5cbb29f7b44d",
+            "49f09dbc77a3ec8a",
+            "226e4d1f492c7eaa"
+        ],
+        "x": 1494,
+        "y": 39,
+        "w": 932,
+        "h": 809.5
+    },
+    {
+        "id": "6da8221880eefa66",
+        "type": "group",
+        "z": "800bf6398da69e95",
+        "name": "Writes",
+        "style": {
+            "label": true,
+            "fill": "#d1fae5",
+            "color": "#065f46",
+            "label-position": "top-left"
+        },
+        "nodes": [
+            "869fccdf6cc836a6",
+            "f784d606b47b30d5",
+            "88ce5e5ab7d2983c",
+            "4e86bc2463b2d9c6",
+            "12c14a7264caa89c",
+            "ab6a07d41551d63f",
+            "5db5045d9f8504a0",
+            "c2bc68919337e803",
+            "e085ada1254829a9",
+            "2addc7af639e0e69",
+            "be044f9a11926cc3",
+            "7b1fce96492fb0c8",
+            "f3d2878501f27581",
+            "4ccc0cf52e59dcbf",
+            "28856e524efea6c0",
+            "01d4f1399ac082eb",
+            "9aca987b24affc6c",
+            "b7c0cd413cef4c5d",
+            "d847df2518e5f6b4",
+            "fcd76f6c1e38a160",
+            "830869bbea879a1c"
+        ],
+        "x": 2484,
+        "y": 219,
+        "w": 462,
+        "h": 682
+    },
+    {
+        "id": "421c124601514e9f",
+        "type": "server-state-changed",
+        "z": "800bf6398da69e95",
+        "g": "75710737a407c4eb",
+        "name": "Refresh-knop",
+        "server": "176d29a.6f648d6",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "input_button.house_battery_router_refresh"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": false,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "seconds",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "refresh_pressed",
+                "valueType": "str"
+            }
+        ],
+        "x": 110,
+        "y": 80,
+        "wires": [
+            [
+                "55b10340ef39b679"
+            ]
+        ]
+    },
+    {
+        "id": "55b10340ef39b679",
+        "type": "function",
+        "z": "800bf6398da69e95",
+        "g": "75710737a407c4eb",
+        "name": "Status: refresh",
+        "func": "node.status({fill:'blue', shape:'dot', text:'refresh gedrukt: ' + new Date().toLocaleTimeString('nl-NL')});\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "4b433bed70f43c2c"
+            ]
+        ]
+    },
+    {
+        "id": "0f30d06725b37ed0",
+        "type": "inject",
+        "z": "800bf6398da69e95",
+        "g": "75710737a407c4eb",
+        "name": "Elke 5 min",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 160,
+        "wires": [
+            [
+                "4b433bed70f43c2c"
+            ]
+        ]
+    },
+    {
+        "id": "111a7c575bc7e339",
+        "type": "server-state-changed",
+        "z": "800bf6398da69e95",
+        "g": "75710737a407c4eb",
+        "name": "Strategy gewijzigd",
+        "server": "176d29a.6f648d6",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "input_select.house_battery_strategy"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": true,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "seconds",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "strategy_changed",
+                "valueType": "str"
+            }
+        ],
+        "x": 130,
+        "y": 220,
+        "wires": [
+            [
+                "4b433bed70f43c2c"
+            ]
+        ]
+    },
+    {
+        "id": "4b433bed70f43c2c",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "75710737a407c4eb",
+        "name": "start",
+        "mode": "link",
+        "links": [
+            "7f99053d3449f276"
+        ],
+        "x": 475,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "7f99053d3449f276",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "start",
+        "links": [
+            "4b433bed70f43c2c"
+        ],
+        "x": 585,
+        "y": 80,
+        "wires": [
+            [
+                "de5a07810fa8b758"
+            ]
+        ]
+    },
+    {
+        "id": "de5a07810fa8b758",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Strategy",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_select.house_battery_strategy",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "strategy",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 730,
+        "y": 100,
+        "wires": [
+            [
+                "73b8df663b238095"
+            ]
+        ]
+    },
+    {
+        "id": "73b8df663b238095",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Target SOC",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_number.house_battery_target_soc",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "target_soc_manual",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 730,
+        "y": 160,
+        "wires": [
+            [
+                "5dc4aef6512855d0"
+            ]
+        ]
+    },
+    {
+        "id": "5dc4aef6512855d0",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "SOC M1",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "sensor.marstek_m1_battery_state_of_charge",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "soc_m1",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 720,
+        "y": 260,
+        "wires": [
+            [
+                "cadce937c035b975"
+            ]
+        ]
+    },
+    {
+        "id": "cadce937c035b975",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "SOC M2",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "sensor.marstek_m2_battery_state_of_charge",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "soc_m2",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 720,
+        "y": 320,
+        "wires": [
+            [
+                "04a9f50c6aefdf7c"
+            ]
+        ]
+    },
+    {
+        "id": "04a9f50c6aefdf7c",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "SOC M3",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "sensor.marstek_m3_battery_state_of_charge",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "soc_m3",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 720,
+        "y": 380,
+        "wires": [
+            [
+                "1e4832f51b8cfdb5"
+            ]
+        ]
+    },
+    {
+        "id": "1e4832f51b8cfdb5",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Window A start",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_datetime.house_battery_strategy_timed_period_a1",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "a_start",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1000,
+        "y": 100,
+        "wires": [
+            [
+                "a858dd25a91b1fb1"
+            ]
+        ]
+    },
+    {
+        "id": "a858dd25a91b1fb1",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Window A end",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_datetime.house_battery_strategy_timed_period_a2",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "a_end",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1000,
+        "y": 160,
+        "wires": [
+            [
+                "6034219294f447ce"
+            ]
+        ]
+    },
+    {
+        "id": "6034219294f447ce",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Window B start",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_datetime.house_battery_strategy_timed_period_b1",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "b_start",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1000,
+        "y": 220,
+        "wires": [
+            [
+                "68ba50b7fa7377cd"
+            ]
+        ]
+    },
+    {
+        "id": "68ba50b7fa7377cd",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Window B end",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_datetime.house_battery_strategy_timed_period_b2",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "b_end",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1000,
+        "y": 280,
+        "wires": [
+            [
+                "e29756e8c1a1fc96"
+            ]
+        ]
+    },
+    {
+        "id": "e29756e8c1a1fc96",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Window A actie",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_select.house_battery_strategy_timed_strat_a",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "a_action",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1000,
+        "y": 340,
+        "wires": [
+            [
+                "e9fe4acbdcd31388"
+            ]
+        ]
+    },
+    {
+        "id": "e9fe4acbdcd31388",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Window B actie",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_select.house_battery_strategy_timed_strat_b",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "b_action",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1000,
+        "y": 400,
+        "wires": [
+            [
+                "8ccae6cbefeab6ce"
+            ]
+        ]
+    },
+    {
+        "id": "44ecd252d61d5d1d",
+        "type": "server-state-changed",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "P1 L1 trigger",
+        "server": "176d29a.6f648d6",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "sensor.p1_meter_vermogen_fase_1"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": true,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "seconds",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "trigger_source",
+                "propertyType": "msg",
+                "value": "L1",
+                "valueType": "str"
+            }
+        ],
+        "x": 210,
+        "y": 600,
+        "wires": [
+            [
+                "02080cdabebf293d"
+            ]
+        ]
+    },
+    {
+        "id": "03701b293c6c5062",
+        "type": "server-state-changed",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "P1 L2 trigger",
+        "server": "176d29a.6f648d6",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "sensor.p1_meter_vermogen_fase_2"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": true,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "seconds",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "trigger_source",
+                "propertyType": "msg",
+                "value": "L2",
+                "valueType": "str"
+            }
+        ],
+        "x": 210,
+        "y": 660,
+        "wires": [
+            [
+                "02080cdabebf293d"
+            ]
+        ]
+    },
+    {
+        "id": "b472090aa59e9081",
+        "type": "server-state-changed",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "P1 L3 trigger",
+        "server": "176d29a.6f648d6",
+        "version": 6,
+        "outputs": 1,
+        "exposeAsEntityConfig": "",
+        "entities": {
+            "entity": [
+                "sensor.p1_meter_vermogen_fase_3"
+            ],
+            "substring": [],
+            "regex": []
+        },
+        "outputInitially": false,
+        "stateType": "str",
+        "ifState": "",
+        "ifStateType": "str",
+        "ifStateOperator": "is",
+        "outputOnlyOnStateChange": true,
+        "for": "0",
+        "forType": "num",
+        "forUnits": "seconds",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "trigger_source",
+                "propertyType": "msg",
+                "value": "L3",
+                "valueType": "str"
+            }
+        ],
+        "x": 210,
+        "y": 720,
+        "wires": [
+            [
+                "02080cdabebf293d"
+            ]
+        ]
+    },
+    {
+        "id": "5c5ba0ecafa5c414",
+        "type": "inject",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "Elke 10 sec (vangnet)",
+        "props": [
+            {
+                "p": "trigger_source",
+                "v": "interval",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "x": 240,
+        "y": 800,
+        "wires": [
+            [
+                "02080cdabebf293d"
+            ]
+        ]
+    },
+    {
+        "id": "02080cdabebf293d",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "P1 L1",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "sensor.p1_meter_vermogen_fase_1",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "p1_l1",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 440,
+        "y": 660,
+        "wires": [
+            [
+                "707d1e2450745e5c"
+            ]
+        ]
+    },
+    {
+        "id": "707d1e2450745e5c",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "P1 L2",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "sensor.p1_meter_vermogen_fase_2",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "p1_l2",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 580,
+        "y": 660,
+        "wires": [
+            [
+                "50e550b8796a563c"
+            ]
+        ]
+    },
+    {
+        "id": "50e550b8796a563c",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "P1 L3",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "sensor.p1_meter_vermogen_fase_3",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "p1_l3",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 720,
+        "y": 660,
+        "wires": [
+            [
+                "54cea1f634688d8b"
+            ]
+        ]
+    },
+    {
+        "id": "ce534397238f28dc",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "Huidige max M2",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "number.marstek_m2_max_charge_power",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "curr_max_m2",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 900,
+        "y": 660,
+        "wires": [
+            [
+                "59a5a9646dbe23af"
+            ]
+        ]
+    },
+    {
+        "id": "59a5a9646dbe23af",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "Huidige max M3",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "number.marstek_m3_max_charge_power",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "curr_max_m3",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 900,
+        "y": 720,
+        "wires": [
+            [
+                "18dc92d2cf28333b"
+            ]
+        ]
+    },
+    {
+        "id": "18dc92d2cf28333b",
+        "type": "function",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "Safety Guard",
+        "func": "// Safety Guard - fasebeveiliging + target-plafond\n\nconst PHASE_CAP_HI = 5000;\nconst PHASE_CAP_LO = 4500;\nconst STEP_W = 500;\nconst MIN_W = 0;\nconst MAX_W = 2500;\nconst SETTLE_MS = 10000;\n\nfunction n(v, fb) {\n    if (v === null || v === undefined || v === '' || v === 'unknown' || v === 'unavailable') return fb;\n    const x = Number(v);\n    return Number.isFinite(x) ? x : fb;\n}\n\nfunction clamp(w) {\n    return Math.max(MIN_W, Math.min(MAX_W, Math.round(w)));\n}\n\nfunction lastChangeTs(key) {\n    const v = flow.get(key);\n    return Number.isFinite(v) ? v : 0;\n}\n\nconst triggerSource = String(msg.trigger_source || '?');\nconst nowTs = Date.now();\n\nconst p1L1 = n(msg.p1_l1, 0);\nconst p1L2 = n(msg.p1_l2, 0);\nconst p1L3 = n(msg.p1_l3, 0);\n\nconst currMaxM1 = clamp(n(msg.curr_max_m1, MAX_W));\nconst currMaxM2 = clamp(n(msg.curr_max_m2, MAX_W));\nconst currMaxM3 = clamp(n(msg.curr_max_m3, MAX_W));\n\nconst targetM1 = clamp(n(flow.get('target_m1'), MAX_W));\nconst targetM2 = clamp(n(flow.get('target_m2'), MAX_W));\nconst targetM3 = clamp(n(flow.get('target_m3'), MAX_W));\n\nfunction decideNewMax(phaseW, currMax, target, lastTsKey) {\n    const since = nowTs - lastChangeTs(lastTsKey);\n\n    if (currMax > target) {\n        return { newMax: target, action: 'down_to_target' };\n    }\n\n    if (phaseW > PHASE_CAP_HI) {\n        if (since < SETTLE_MS) return { newMax: currMax, action: 'down_blocked_settle' };\n        if (currMax <= MIN_W) return { newMax: currMax, action: 'down_blocked_floor' };\n        return { newMax: clamp(Math.min(currMax - STEP_W, target)), action: 'down_overload' };\n    }\n\n    if (phaseW < PHASE_CAP_LO && currMax < target) {\n        if (since < SETTLE_MS) return { newMax: currMax, action: 'up_blocked_settle' };\n        return { newMax: clamp(Math.min(currMax + STEP_W, target)), action: 'up_to_target' };\n    }\n\n    return { newMax: currMax, action: 'hold' };\n}\n\nconst d1 = decideNewMax(p1L1, currMaxM1, targetM1, 'sg_last_change_m1');\nconst d2 = decideNewMax(p1L2, currMaxM2, targetM2, 'sg_last_change_m2');\nconst d3 = decideNewMax(p1L3, currMaxM3, targetM3, 'sg_last_change_m3');\n\nconst out = [null, null, null];\n\nif (d1.newMax !== currMaxM1) {\n    out[0] = { payload: { value: d1.newMax } };\n    flow.set('sg_last_change_m1', nowTs);\n}\nif (d2.newMax !== currMaxM2) {\n    out[1] = { payload: { value: d2.newMax } };\n    flow.set('sg_last_change_m2', nowTs);\n}\nif (d3.newMax !== currMaxM3) {\n    out[2] = { payload: { value: d3.newMax } };\n    flow.set('sg_last_change_m3', nowTs);\n}\n\nconst anyOverload = p1L1 > PHASE_CAP_HI || p1L2 > PHASE_CAP_HI || p1L3 > PHASE_CAP_HI;\nconst anyChanged = d1.newMax !== currMaxM1 || d2.newMax !== currMaxM2 || d3.newMax !== currMaxM3;\n\nnode.status({\n    fill: anyOverload ? 'red' : (anyChanged ? 'yellow' : 'green'),\n    shape: 'dot',\n    text: `[${triggerSource}] L1=${Math.round(p1L1)}W L2=${Math.round(p1L2)}W L3=${Math.round(p1L3)}W | M1 ${currMaxM1}->${d1.newMax}/${targetM1} ${d1.action} | M2 ${currMaxM2}->${d2.newMax}/${targetM2} ${d2.action} | M3 ${currMaxM3}->${d3.newMax}/${targetM3} ${d3.action}`\n});\n\nreturn out;",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 660,
+        "wires": [
+            [
+                "db4d6966dd5ab499"
+            ],
+            [
+                "649023c1d67848f5"
+            ],
+            [
+                "57a707dc0f8f0166"
+            ]
+        ]
+    },
+    {
+        "id": "db4d6966dd5ab499",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "M1 max charge power",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "number.marstek_m1_max_charge_power"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "number",
+        "service": "set_value",
+        "x": 1340,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "649023c1d67848f5",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "M2 max charge power",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "number.marstek_m2_max_charge_power"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "number",
+        "service": "set_value",
+        "x": 1340,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "57a707dc0f8f0166",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "M3 max charge power",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "number.marstek_m3_max_charge_power"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "number",
+        "service": "set_value",
+        "x": 1340,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b237a3e6a29fd7d6",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "Target update",
+        "links": [
+            "bc2eb18033df1863"
+        ],
+        "x": 155,
+        "y": 560,
+        "wires": [
+            [
+                "02080cdabebf293d"
+            ]
+        ]
+    },
+    {
+        "id": "54cea1f634688d8b",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "83f23e304cdc7716",
+        "name": "Huidige max M1",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "number.marstek_m1_max_charge_power",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "curr_max_m1",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 900,
+        "y": 600,
+        "wires": [
+            [
+                "ce534397238f28dc"
+            ]
+        ]
+    },
+    {
+        "id": "1b60d767a36d615d",
+        "type": "debug",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "Debug strategie",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 2300,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "058e42c6cad63035",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "debug",
+        "mode": "link",
+        "links": [
+            "869fccdf6cc836a6"
+        ],
+        "x": 2375,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "8d9402ccc64fea22",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "needed",
+        "mode": "link",
+        "links": [
+            "f784d606b47b30d5"
+        ],
+        "x": 2375,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "8701a149a3361772",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "pv rest",
+        "mode": "link",
+        "links": [
+            "88ce5e5ab7d2983c"
+        ],
+        "x": 2375,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "23a744b24ceb0b21",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "active win",
+        "mode": "link",
+        "links": [
+            "4e86bc2463b2d9c6"
+        ],
+        "x": 2375,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "4f390ba1f1192305",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "rem min",
+        "mode": "link",
+        "links": [
+            "12c14a7264caa89c"
+        ],
+        "x": 2365,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "9759ab1526c35d85",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "target M1",
+        "mode": "link",
+        "links": [
+            "ab6a07d41551d63f"
+        ],
+        "x": 2365,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "6bbd6029e84642c8",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "target M2",
+        "mode": "link",
+        "links": [
+            "5db5045d9f8504a0"
+        ],
+        "x": 2365,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "fd614b883bf3743e",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "target M3",
+        "mode": "link",
+        "links": [
+            "c2bc68919337e803"
+        ],
+        "x": 2365,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "01d6dcb4d533b411",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "A->Self",
+        "mode": "link",
+        "links": [
+            "e085ada1254829a9"
+        ],
+        "x": 2365,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "9b8002a320c194fd",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "B->Self",
+        "mode": "link",
+        "links": [
+            "2addc7af639e0e69"
+        ],
+        "x": 2365,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "bc2eb18033df1863",
+        "type": "link out",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "Safety Guard update",
+        "mode": "link",
+        "links": [
+            "b237a3e6a29fd7d6"
+        ],
+        "x": 2375,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "8ccae6cbefeab6ce",
+        "type": "api-current-state",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "HBC active sub-strategy",
+        "server": "176d29a.6f648d6",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "entity_id": "input_text.house_battery_strategy_active_sub_strategy",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "hbc_active_sub_strategy",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            }
+        ],
+        "for": "",
+        "forType": "num",
+        "x": 1330,
+        "y": 100,
+        "wires": [
+            [
+                "0c374443533936ce"
+            ]
+        ]
+    },
+    {
+        "id": "0c374443533936ce",
+        "type": "function",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "Router - kies strategieblok V5 Optie B",
+        "func": "// Router V5 - Optie B\n// Output 1: Timed - Charge\n// Output 2: Dynamic 2 - LOW dosering\n// Output 3: Alle overige opties / cleanup\n\nfunction parseTimeToMinutes(str) {\n    if (!str || typeof str !== 'string') return null;\n    const p = str.split(':');\n    if (p.length < 2) return null;\n    const h = parseInt(p[0], 10);\n    const m = parseInt(p[1], 10);\n    if (!Number.isFinite(h) || !Number.isFinite(m)) return null;\n    return h * 60 + m;\n}\n\nfunction inWindow(nowMin, startMin, endMin) {\n    if (startMin === null || endMin === null) return false;\n    if (startMin === endMin) return false;\n    if (startMin <= endMin) return nowMin >= startMin && nowMin < endMin;\n    return nowMin >= startMin || nowMin < endMin;\n}\n\nfunction remainingInWindow(nowMin, startMin, endMin) {\n    if (startMin === null || endMin === null) return 0;\n    if (startMin === endMin) return 0;\n    if (startMin <= endMin) return Math.max(0, endMin - nowMin);\n    if (nowMin >= startMin) return (24 * 60 - nowMin) + endMin;\n    return Math.max(0, endMin - nowMin);\n}\n\nfunction cleanAction(v) {\n    return String(v || '').trim();\n}\n\nfunction isChargeText(v) {\n    const s = String(v || '').trim().toLowerCase();\n    return s === 'charge' || s === 'charging' || s === 'laden' ||\n        s.includes('charge') || s.includes('charging') || s.includes('laden');\n}\n\nfunction normalizeStrategy(v) {\n    return String(v || '')\n        .trim()\n        .toLowerCase()\n        .replace(/\\s+/g, ' ')\n        .replace(/[_-]/g, ' ');\n}\n\nfunction isDynamic2Strategy(s) {\n    const x = normalizeStrategy(s);\n    return x === 'dynamic 2' || x === 'dynamic2' || x === 'dynamic v2';\n}\n\nconst strategyRaw = String(msg.strategy || '').trim();\nconst strategy = normalizeStrategy(strategyRaw);\nconst dynamic2 = isDynamic2Strategy(strategyRaw);\n\nconst now = new Date();\nconst nowMin = now.getHours() * 60 + now.getMinutes();\n\nconst windows = [\n    {name: 'A', start: parseTimeToMinutes(msg.a_start), end: parseTimeToMinutes(msg.a_end), action: cleanAction(msg.a_action)},\n    {name: 'B', start: parseTimeToMinutes(msg.b_start), end: parseTimeToMinutes(msg.b_end), action: cleanAction(msg.b_action)}\n];\n\nlet activeWindow = null;\nlet remainingMin = 0;\nlet activeAction = '';\n\nfor (const w of windows) {\n    if (inWindow(nowMin, w.start, w.end)) {\n        activeWindow = w.name;\n        remainingMin = remainingInWindow(nowMin, w.start, w.end);\n        activeAction = w.action;\n        break;\n    }\n}\n\nmsg.active_window_calc = activeWindow || 'none';\nmsg.active_window_remaining_minutes_calc = remainingMin;\nmsg.active_action_calc = activeAction || '-';\n\n// Optie B: Dynamic 2 nooit meer via Timed A/B-window logica.\n// Dynamic 2 gaat altijd naar de eigen LOW-dosering.\nif (dynamic2) {\n    msg.route = 'Dynamic 2 - LOW dosering';\n    msg.main_strategy = strategyRaw;\n    msg.sub_strategy = msg.hbc_active_sub_strategy || '';\n    node.status({\n        fill: 'green',\n        shape: 'dot',\n        text: `route: Dynamic 2 LOW | HBC=${msg.sub_strategy || '-'}`\n    });\n    return [null, msg, null];\n}\n\nconst activeChargeWindow = activeWindow !== null && isChargeText(activeAction);\n\nif (strategy === 'timed' && activeChargeWindow) {\n    msg.route = 'Timed - Charge';\n    node.status({\n        fill: 'blue',\n        shape: 'dot',\n        text: `route: Timed - Charge | Window ${activeWindow} | ${remainingMin} min`\n    });\n    return [msg, null, null];\n}\n\nmsg.route = 'Alle overige opties';\nnode.status({\n    fill: 'grey',\n    shape: 'dot',\n    text: `route: overige | ${strategyRaw} | Window ${activeWindow || '-'} | Actie ${activeAction || '-'}`\n});\nreturn [null, null, msg];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1890,
+        "y": 100,
+        "wires": [
+            [
+                "49f09dbc77a3ec8a"
+            ],
+            [
+                "226e4d1f492c7eaa"
+            ],
+            [
+                "125f5cbb29f7b44d"
+            ]
+        ]
+    },
+    {
+        "id": "125f5cbb29f7b44d",
+        "type": "function",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "Alle overige opties",
+        "func": "const BATTERY_CAPACITY_KWH = 5.12;\nconst MAX_W = 2500;\n\nfunction n(v, fb) {\n    if (v === null || v === undefined || v === '' || v === 'unknown' || v === 'unavailable') return fb;\n    const x = Number(v);\n    return Number.isFinite(x) ? x : fb;\n}\n\nfunction parseTimeToMinutes(str) {\n    if (!str || typeof str !== 'string') return null;\n    const p = str.split(':');\n    if (p.length < 2) return null;\n    const h = parseInt(p[0], 10);\n    const m = parseInt(p[1], 10);\n    if (!Number.isFinite(h) || !Number.isFinite(m)) return null;\n    return h * 60 + m;\n}\n\nfunction inWindow(nowMin, startMin, endMin) {\n    if (startMin === null || endMin === null) return false;\n    if (startMin <= endMin) return nowMin >= startMin && nowMin <= endMin;\n    return nowMin >= startMin || nowMin <= endMin;\n}\n\nfunction remainingInWindow(nowMin, startMin, endMin) {\n    if (startMin === null || endMin === null) return 0;\n    if (startMin <= endMin) return Math.max(0, endMin - nowMin);\n    if (nowMin >= startMin) return (24 * 60 - nowMin) + endMin;\n    return Math.max(0, endMin - nowMin);\n}\n\nfunction cleanAction(v) { return String(v || '').trim(); }\n\nfunction baseData(msg) {\n    const soc1 = n(msg.soc_m1, null);\n    const soc2 = n(msg.soc_m2, null);\n    const soc3 = n(msg.soc_m3, null);\n    const target = Math.max(0, Math.min(100, n(msg.target_soc_manual, 100)));\n    const pvRestKwh = n(msg.pv_rest_kwh, 0);\n\n    let avgSoc = null;\n    let neededKwh = 0;\n    if (soc1 !== null && soc2 !== null && soc3 !== null) {\n        avgSoc = (soc1 + soc2 + soc3) / 3;\n        neededKwh = BATTERY_CAPACITY_KWH * (\n            (Math.max(0, target - soc1) + Math.max(0, target - soc2) + Math.max(0, target - soc3)) / 100\n        );\n    }\n\n    const now = new Date();\n    const nowMin = now.getHours() * 60 + now.getMinutes();\n\n    const windows = [\n        {name:'A', start:parseTimeToMinutes(msg.a_start), end:parseTimeToMinutes(msg.a_end), action:cleanAction(msg.a_action)},\n        {name:'B', start:parseTimeToMinutes(msg.b_start), end:parseTimeToMinutes(msg.b_end), action:cleanAction(msg.b_action)}\n    ];\n\n    let activeWindow = null, remainingMin = 0, activeAction = '';\n    for (const w of windows) {\n        if (inWindow(nowMin, w.start, w.end)) {\n            activeWindow = w.name;\n            remainingMin = remainingInWindow(nowMin, w.start, w.end);\n            activeAction = w.action;\n            break;\n        }\n    }\n\n    return {\n        soc1, soc2, soc3, target, avgSoc, neededKwh, pvRestKwh,\n        activeWindow, remainingMin, activeAction\n    };\n}\n\nfunction buildOutputs({ msg, powerM1, powerM2, powerM3, data, reason }) {\n    const out = new Array(11).fill(null);\n\n    flow.set('target_m1', powerM1);\n    flow.set('target_m2', powerM2);\n    flow.set('target_m3', powerM3);\n\n    out[0] = {\n        trigger_source: 'target_update',\n        payload: { target_m1: powerM1, target_m2: powerM2, target_m3: powerM3 }\n    };\n\n    const socStr = data.avgSoc === null ? 'n.v.t.' : `${data.avgSoc.toFixed(1)}%`;\n\n    const debug =\n        `${msg.route || 'Router'} | ${reason}\\n` +\n        `Strategie: ${msg.strategy}\\n` +\n        `Window: ${data.activeWindow || 'none'} | Actie: ${data.activeAction || '-'}\\n` +\n        `Resterend: ${data.remainingMin} min\\n` +\n        `SOC M1/M2/M3: ${data.soc1}% / ${data.soc2}% / ${data.soc3}% (gem ${socStr})\\n` +\n        `Doel-SOC: ${data.target}%\\n` +\n        `Per bat target: M1=${powerM1}W M2=${powerM2}W M3=${powerM3}W`;\n\n    out[3] = {payload:debug};\n    out[4] = {payload:{value:Math.round(data.neededKwh * 100) / 100}};\n    out[5] = {payload:{value:Math.round(data.pvRestKwh * 100) / 100}};\n    out[6] = {payload:{value:data.activeWindow || 'none'}};\n    out[7] = {payload:{value:data.remainingMin}};\n    out[8] = {payload:{value:data.target}};\n    out[9] = {payload:{value:data.target}};\n    out[10] = {payload:{value:data.target}};\n\n    node.status({\n        fill: 'grey',\n        shape: 'dot',\n        text: `${msg.route || ''} | cap=2500W`\n    });\n\n    return out;\n}\n\nconst data = baseData(msg);\n\nconst powerM1 = MAX_W;\nconst powerM2 = MAX_W;\nconst powerM3 = MAX_W;\n\nconst reason = 'Alle overige opties / geen Charge: max_charge_power op 2500W';\n\nreturn buildOutputs({\n    msg, powerM1, powerM2, powerM3, data, reason\n});\n",
+        "outputs": 11,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1610,
+        "y": 740,
+        "wires": [
+            [
+                "bc2eb18033df1863"
+            ],
+            [],
+            [],
+            [
+                "1b60d767a36d615d",
+                "058e42c6cad63035"
+            ],
+            [
+                "8d9402ccc64fea22"
+            ],
+            [
+                "8701a149a3361772"
+            ],
+            [
+                "23a744b24ceb0b21"
+            ],
+            [
+                "4f390ba1f1192305"
+            ],
+            [
+                "9759ab1526c35d85"
+            ],
+            [
+                "6bbd6029e84642c8"
+            ],
+            [
+                "fd614b883bf3743e"
+            ]
+        ]
+    },
+    {
+        "id": "49f09dbc77a3ec8a",
+        "type": "function",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "Timed - Charge",
+        "func": "const BATTERY_CAPACITY_KWH = 5.12;\nconst MAX_W = 2500;\nconst MIN_W = 100;\nconst STEP_W = 50;\n\nfunction n(v, fb) {\n    if (v === null || v === undefined || v === '' || v === 'unknown' || v === 'unavailable') return fb;\n    const x = Number(v);\n    return Number.isFinite(x) ? x : fb;\n}\n\nfunction parseTimeToMinutes(str) {\n    if (!str || typeof str !== 'string') return null;\n    const p = str.split(':');\n    if (p.length < 2) return null;\n\n    const h = parseInt(p[0], 10);\n    const m = parseInt(p[1], 10);\n\n    if (!Number.isFinite(h) || !Number.isFinite(m)) return null;\n    return h * 60 + m;\n}\n\nfunction inWindow(nowMin, startMin, endMin) {\n    if (startMin === null || endMin === null) return false;\n    if (startMin === endMin) return false;\n\n    if (startMin <= endMin) {\n        return nowMin >= startMin && nowMin < endMin;\n    }\n\n    return nowMin >= startMin || nowMin < endMin;\n}\n\nfunction remainingInWindow(nowMin, startMin, endMin) {\n    if (startMin === null || endMin === null) return 0;\n    if (startMin === endMin) return 0;\n\n    if (startMin <= endMin) {\n        return Math.max(0, endMin - nowMin);\n    }\n\n    if (nowMin >= startMin) {\n        return (24 * 60 - nowMin) + endMin;\n    }\n\n    return Math.max(0, endMin - nowMin);\n}\n\nfunction roundStep(w) {\n    return Math.round(w / STEP_W) * STEP_W;\n}\n\nfunction clampPower(w) {\n    if (!Number.isFinite(w) || w <= 0) return 0;\n\n    let out = roundStep(w);\n\n    if (out > 0 && out < MIN_W) out = MIN_W;\n\n    return Math.max(0, Math.min(MAX_W, out));\n}\n\nfunction calcTimedPowerPerBat(soc, target, hours) {\n    if (!Number.isFinite(soc) || !Number.isFinite(target)) return 0;\n    if (soc >= target) return 0;\n\n    if (!Number.isFinite(hours) || hours <= 0) {\n        return MAX_W;\n    }\n\n    const neededKwh = BATTERY_CAPACITY_KWH * ((target - soc) / 100);\n    return (neededKwh / hours) * 1000;\n}\n\nfunction cleanAction(v) {\n    return String(v || '').trim();\n}\n\nfunction baseData(msg) {\n    const soc1 = n(msg.soc_m1, null);\n    const soc2 = n(msg.soc_m2, null);\n    const soc3 = n(msg.soc_m3, null);\n\n    const target = Math.max(0, Math.min(100, n(msg.target_soc_manual, 100)));\n    const pvRestKwh = n(msg.pv_rest_kwh, 0);\n\n    let avgSoc = null;\n    let neededKwh = 0;\n\n    if (soc1 !== null && soc2 !== null && soc3 !== null) {\n        avgSoc = (soc1 + soc2 + soc3) / 3;\n\n        neededKwh = BATTERY_CAPACITY_KWH * (\n            (\n                Math.max(0, target - soc1) +\n                Math.max(0, target - soc2) +\n                Math.max(0, target - soc3)\n            ) / 100\n        );\n    }\n\n    const now = new Date();\n    const nowMin = now.getHours() * 60 + now.getMinutes();\n\n    const windows = [\n        {\n            name: 'A',\n            start: parseTimeToMinutes(msg.a_start),\n            end: parseTimeToMinutes(msg.a_end),\n            action: cleanAction(msg.a_action)\n        },\n        {\n            name: 'B',\n            start: parseTimeToMinutes(msg.b_start),\n            end: parseTimeToMinutes(msg.b_end),\n            action: cleanAction(msg.b_action)\n        }\n    ];\n\n    let activeWindow = null;\n    let remainingMin = 0;\n    let activeAction = '';\n\n    for (const w of windows) {\n        if (inWindow(nowMin, w.start, w.end)) {\n            activeWindow = w.name;\n            remainingMin = remainingInWindow(nowMin, w.start, w.end);\n            activeAction = w.action;\n            break;\n        }\n    }\n\n    const reached1 = soc1 !== null && soc1 >= target;\n    const reached2 = soc2 !== null && soc2 >= target;\n    const reached3 = soc3 !== null && soc3 >= target;\n    const allReached = avgSoc !== null && reached1 && reached2 && reached3;\n\n    return {\n        soc1,\n        soc2,\n        soc3,\n        target,\n        avgSoc,\n        neededKwh,\n        pvRestKwh,\n        activeWindow,\n        remainingMin,\n        activeAction,\n        reached1,\n        reached2,\n        reached3,\n        allReached\n    };\n}\n\nfunction buildOutputs({\n    msg,\n    powerM1,\n    powerM2,\n    powerM3,\n    desiredM1,\n    desiredM2,\n    desiredM3,\n    data,\n    reason,\n    writeAtoSelf,\n    writeBtoSelf\n}) {\n    const out = new Array(13).fill(null);\n\n    flow.set('target_m1', powerM1);\n    flow.set('target_m2', powerM2);\n    flow.set('target_m3', powerM3);\n\n    out[0] = {\n        trigger_source: 'target_update',\n        payload: {\n            target_m1: powerM1,\n            target_m2: powerM2,\n            target_m3: powerM3\n        }\n    };\n\n    const socStr = data.avgSoc === null ? 'n.v.t.' : `${data.avgSoc.toFixed(1)}%`;\n\n    const debug =\n        `${msg.route || 'Router'} | ${reason}\\n` +\n        `Strategie: ${msg.strategy}\\n` +\n        `Window: ${data.activeWindow || 'none'} | Actie: ${data.activeAction || '-'}\\n` +\n        `Resterend: ${data.remainingMin} min\\n` +\n        `SOC M1/M2/M3: ${data.soc1}% / ${data.soc2}% / ${data.soc3}% (gem ${socStr})\\n` +\n        `Doel-SOC: ${data.target}%\\n` +\n        `Bereikt M1/M2/M3: ${data.reached1} / ${data.reached2} / ${data.reached3} | alle: ${data.allReached}\\n` +\n        `Nodig: ${data.neededKwh.toFixed(2)} kWh | PV rest: ${data.pvRestKwh.toFixed(2)} kWh\\n` +\n        `Gewenst M1/M2/M3: ${Math.round(desiredM1)}W / ${Math.round(desiredM2)}W / ${Math.round(desiredM3)}W\\n` +\n        `Target M1/M2/M3: ${powerM1}W / ${powerM2}W / ${powerM3}W\\n` +\n        `Fasebegrenzing: via Safety Guard\\n` +\n        (writeAtoSelf || writeBtoSelf ? 'Timed A/B -> Self-consumption omdat alle batterijen op doel zijn\\n' : '');\n\n    out[3] = { payload: debug };\n    out[4] = { payload: { value: Math.round(data.neededKwh * 100) / 100 } };\n    out[5] = { payload: { value: Math.round(data.pvRestKwh * 100) / 100 } };\n    out[6] = { payload: { value: data.activeWindow || 'none' } };\n    out[7] = { payload: { value: data.remainingMin } };\n    out[8] = { payload: { value: data.target } };\n    out[9] = { payload: { value: data.target } };\n    out[10] = { payload: { value: data.target } };\n\n    if (writeAtoSelf) {\n        out[11] = { payload: { option: 'Self-consumption' } };\n    }\n\n    if (writeBtoSelf) {\n        out[12] = { payload: { option: 'Self-consumption' } };\n    }\n\n    node.status({\n        fill: data.allReached ? 'green' : ((powerM1 + powerM2 + powerM3) > 0 ? 'blue' : 'yellow'),\n        shape: 'dot',\n        text: `${msg.route || ''} | target M1=${powerM1} M2=${powerM2} M3=${powerM3}W${data.allReached ? ' | alle doel' : ''}`\n    });\n\n    return out;\n}\n\nconst data = baseData(msg);\n\nlet desiredM1 = 0;\nlet desiredM2 = 0;\nlet desiredM3 = 0;\n\nlet powerM1;\nlet powerM2;\nlet powerM3;\n\nlet reason = 'Timed - Charge';\n\nif (data.soc1 === null || data.soc2 === null || data.soc3 === null) {\n    reason = 'SOC ontbreekt: targets veilig op 2500W';\n    powerM1 = MAX_W;\n    powerM2 = MAX_W;\n    powerM3 = MAX_W;\n} else if (data.allReached) {\n    reason = 'Timed - alle batterijen op doel: targets naar 2500W, A/B naar Self-consumption';\n    powerM1 = MAX_W;\n    powerM2 = MAX_W;\n    powerM3 = MAX_W;\n} else {\n    const hours = data.remainingMin / 60;\n\n    desiredM1 = calcTimedPowerPerBat(data.soc1, data.target, hours);\n    desiredM2 = calcTimedPowerPerBat(data.soc2, data.target, hours);\n    desiredM3 = calcTimedPowerPerBat(data.soc3, data.target, hours);\n\n    powerM1 = data.reached1 ? 0 : clampPower(desiredM1);\n    powerM2 = data.reached2 ? 0 : clampPower(desiredM2);\n    powerM3 = data.reached3 ? 0 : clampPower(desiredM3);\n\n    const stopped = [];\n\n    if (data.reached1) stopped.push('M1');\n    if (data.reached2) stopped.push('M2');\n    if (data.reached3) stopped.push('M3');\n\n    reason = stopped.length > 0\n        ? `Timed - Charge | ${stopped.join('+')} op doel -> 0W, overige batterijen doseren`\n        : 'Timed - Charge | doseren over resterend venster';\n}\n\nreturn buildOutputs({\n    msg,\n    powerM1,\n    powerM2,\n    powerM3,\n    desiredM1,\n    desiredM2,\n    desiredM3,\n    data,\n    reason,\n    writeAtoSelf: data.allReached && data.activeWindow === 'A',\n    writeBtoSelf: data.allReached && data.activeWindow === 'B'\n});",
+        "outputs": 13,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1600,
+        "y": 260,
+        "wires": [
+            [
+                "bc2eb18033df1863"
+            ],
+            [],
+            [],
+            [
+                "058e42c6cad63035",
+                "1b60d767a36d615d"
+            ],
+            [
+                "8d9402ccc64fea22"
+            ],
+            [
+                "8701a149a3361772"
+            ],
+            [
+                "23a744b24ceb0b21"
+            ],
+            [
+                "4f390ba1f1192305"
+            ],
+            [
+                "9759ab1526c35d85"
+            ],
+            [
+                "6bbd6029e84642c8"
+            ],
+            [
+                "fd614b883bf3743e"
+            ],
+            [
+                "01d6dcb4d533b411"
+            ],
+            [
+                "9b8002a320c194fd"
+            ]
+        ]
+    },
+    {
+        "id": "869fccdf6cc836a6",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "debug",
+        "links": [
+            "058e42c6cad63035"
+        ],
+        "x": 2525,
+        "y": 260,
+        "wires": [
+            [
+                "be044f9a11926cc3"
+            ]
+        ]
+    },
+    {
+        "id": "f784d606b47b30d5",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "needed",
+        "links": [
+            "8d9402ccc64fea22"
+        ],
+        "x": 2525,
+        "y": 320,
+        "wires": [
+            [
+                "7b1fce96492fb0c8"
+            ]
+        ]
+    },
+    {
+        "id": "88ce5e5ab7d2983c",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "pv rest",
+        "links": [
+            "8701a149a3361772"
+        ],
+        "x": 2525,
+        "y": 380,
+        "wires": [
+            [
+                "f3d2878501f27581"
+            ]
+        ]
+    },
+    {
+        "id": "4e86bc2463b2d9c6",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "active win",
+        "links": [
+            "23a744b24ceb0b21"
+        ],
+        "x": 2525,
+        "y": 440,
+        "wires": [
+            [
+                "4ccc0cf52e59dcbf"
+            ]
+        ]
+    },
+    {
+        "id": "12c14a7264caa89c",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "rem min",
+        "links": [
+            "4f390ba1f1192305"
+        ],
+        "x": 2525,
+        "y": 500,
+        "wires": [
+            [
+                "28856e524efea6c0"
+            ]
+        ]
+    },
+    {
+        "id": "ab6a07d41551d63f",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "target M1",
+        "links": [
+            "9759ab1526c35d85"
+        ],
+        "x": 2525,
+        "y": 560,
+        "wires": [
+            [
+                "01d4f1399ac082eb"
+            ]
+        ]
+    },
+    {
+        "id": "5db5045d9f8504a0",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "target M2",
+        "links": [
+            "6bbd6029e84642c8"
+        ],
+        "x": 2525,
+        "y": 620,
+        "wires": [
+            [
+                "9aca987b24affc6c"
+            ]
+        ]
+    },
+    {
+        "id": "c2bc68919337e803",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "target M3",
+        "links": [
+            "fd614b883bf3743e"
+        ],
+        "x": 2525,
+        "y": 680,
+        "wires": [
+            [
+                "b7c0cd413cef4c5d"
+            ]
+        ]
+    },
+    {
+        "id": "e085ada1254829a9",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "A->Self",
+        "links": [
+            "01d6dcb4d533b411"
+        ],
+        "x": 2525,
+        "y": 740,
+        "wires": [
+            [
+                "d847df2518e5f6b4"
+            ]
+        ]
+    },
+    {
+        "id": "2addc7af639e0e69",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "B->Self",
+        "links": [
+            "9b8002a320c194fd"
+        ],
+        "x": 2525,
+        "y": 800,
+        "wires": [
+            [
+                "fcd76f6c1e38a160"
+            ]
+        ]
+    },
+    {
+        "id": "be044f9a11926cc3",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf debug tekst",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_text.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_text.house_battery_charge_calc_debug"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_text",
+        "service": "set_value",
+        "x": 2710,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7b1fce96492fb0c8",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf needed_kwh",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": true,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.pv_grid_calc_needed_kwh"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 2710,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f3d2878501f27581",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf pv_rest_kwh",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": true,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.pv_grid_calc_pv_remaining_usable_kwh"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 2710,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4ccc0cf52e59dcbf",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf active_window",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_text.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_text.house_battery_active_window"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_text",
+        "service": "set_value",
+        "x": 2720,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "28856e524efea6c0",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf remaining_minutes",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.house_battery_active_window_remaining_minutes"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 2730,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "01d4f1399ac082eb",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf target_m1",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.house_battery_target_m1"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 2710,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9aca987b24affc6c",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf target_m2",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.house_battery_target_m2"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 2710,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b7c0cd413cef4c5d",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Schrijf target_m3",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_number.house_battery_target_m3"
+        ],
+        "labelId": [],
+        "data": "{\"value\": payload.value}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_number",
+        "service": "set_value",
+        "x": 2710,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d847df2518e5f6b4",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Doel-SOC: A naar Self-consumption",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_select.select_option",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_select.house_battery_strategy_timed_strat_a"
+        ],
+        "labelId": [],
+        "data": "{\"option\": payload.option}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_select",
+        "service": "select_option",
+        "x": 2770,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fcd76f6c1e38a160",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Doel-SOC: B naar Self-consumption",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_select.select_option",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_select.house_battery_strategy_timed_strat_b"
+        ],
+        "labelId": [],
+        "data": "{\"option\": payload.option}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_select",
+        "service": "select_option",
+        "x": 2770,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "226e4d1f492c7eaa",
+        "type": "function",
+        "z": "800bf6398da69e95",
+        "g": "53d1bd32f0d314b6",
+        "name": "Dynamic 2 - Charge",
+        "func": "// Dynamic 2 - Dosering tijdens LOW intervallen V4\n//\n// Basis: msg.dynamic.data_all.list_marked + is_now uit \"Determine dynamic strategy\".\n// Doseert per batterij over de huidige aaneengesloten LOW-reeks.\n//\n// V4 wijzigingen:\n// - Einde LOW-blok: targets -> 2500W, strategy -> Dynamic 2 (indien nog niet)\n// - Tijdens LOW, alle batterijen op target: targets -> 2500W, strategy -> Self-consumption\n// - Tijdens LOW normaal doseren: ongewijzigd t.o.v. V3\n//\n// Outputs:\n//   out[0] = target_update payload (M1/M2/M3 power)\n//   out[1] = debug\n//   out[2] = strategy switch command voor input_select.select_option (anders null)\n\nconst BATTERY_CAPACITY_KWH = 5.12;\nconst MAX_W = 2500;\nconst MIN_W = 100;\nconst STEP_W = 25;\nconst GAP_TOLERANCE_MS = 60 * 1000;\n\nconst STRATEGY_ENTITY = 'input_select.house_battery_strategy';\nconst STRATEGY_DYNAMIC = 'Dynamic 2';\nconst STRATEGY_SELFCONS = 'Self-consumption';\n\nfunction n(v, fb) {\n    if (v === null || v === undefined || v === '' || v === 'unknown' || v === 'unavailable') return fb;\n    const x = Number(v);\n    return Number.isFinite(x) ? x : fb;\n}\n\nfunction roundStep(w) { return Math.round(w / STEP_W) * STEP_W; }\n\nfunction clampPower(w) {\n    if (!Number.isFinite(w) || w <= 0) return 0;\n    let out = roundStep(w);\n    if (out > 0 && out < MIN_W) out = MIN_W;\n    return Math.max(0, Math.min(MAX_W, out));\n}\n\nfunction calcPower(soc, target, hours) {\n    if (!Number.isFinite(soc) || !Number.isFinite(target)) return 0;\n    if (soc >= target) return 0;\n    if (!Number.isFinite(hours) || hours <= 0) return MAX_W;\n    const neededKwh = BATTERY_CAPACITY_KWH * ((target - soc) / 100);\n    return (neededKwh / hours) * 1000;\n}\n\nfunction isChargeText(v) {\n    const s = String(v || '').trim().toLowerCase();\n    return s.includes('charge') || s.includes('charging') || s.includes('laden');\n}\n\n// Strategy-switch bericht voor Home Assistant input_select.select_option\nfunction strategySwitchMsg(option) {\n    return {\n        payload: {\n            data: {\n                entity_id: STRATEGY_ENTITY,\n                option: option\n            }\n        },\n        topic: 'set_strategy'\n    };\n}\n\n// Zet targets naar MAX_W (2500W) en retourneer target_update payload\nfunction targetsToMax() {\n    flow.set('target_m1', MAX_W);\n    flow.set('target_m2', MAX_W);\n    flow.set('target_m3', MAX_W);\n    return {\n        trigger_source: 'target_update',\n        payload: { target_m1: MAX_W, target_m2: MAX_W, target_m3: MAX_W }\n    };\n}\n\nconst soc1 = n(msg.soc_m1, null);\nconst soc2 = n(msg.soc_m2, null);\nconst soc3 = n(msg.soc_m3, null);\nconst target = Math.max(0, Math.min(100, n(msg.target_soc_manual, 100)));\nconst mainStrategy = String(msg.main_strategy || msg.strategy || '').trim();\nconst subStrategy = String(msg.sub_strategy || msg.hbc_active_sub_strategy || '').trim();\nconst markNow = String((msg.dynamic && msg.dynamic.data_all && msg.dynamic.data_all.mark_now) || '').trim();\nconst listMarked = (msg.dynamic && msg.dynamic.data_all && msg.dynamic.data_all.list_marked) || [];\n\nconst chargeActive = isChargeText(subStrategy) || isChargeText(mainStrategy);\n\nif (!chargeActive) {\n    node.status({ fill: 'grey', shape: 'ring', text: `inactief | main=${mainStrategy} sub=${subStrategy}` });\n    return null;\n}\n\nif (!Array.isArray(listMarked) || listMarked.length === 0) {\n    node.status({ fill: 'red', shape: 'ring', text: 'geen list_marked' });\n    return null;\n}\n\nif (soc1 === null || soc2 === null || soc3 === null) {\n    node.status({ fill: 'red', shape: 'ring', text: 'SOC ontbreekt' });\n    return null;\n}\n\nconst nowIdx = listMarked.findIndex(iv => iv && iv.is_now === true);\nconst inLowNow = nowIdx >= 0 && listMarked[nowIdx].mark === 'low';\n\n// --- LOW-blok voorbij: targets -> 2500W, strategy terug naar Dynamic 2 ---\nif (!inLowNow) {\n    const targetMsg = targetsToMax();\n    const needSwitch = mainStrategy !== STRATEGY_DYNAMIC;\n    node.status({\n        fill: 'grey',\n        shape: 'dot',\n        text: `LOW voorbij - targets 2500W${needSwitch ? ' + Dynamic 2' : ''}`\n    });\n    const debug =\n        `Dynamic 2 V4 | LOW-blok voorbij\\n` +\n        `mark_now: ${markNow || 'Regular'}\\n` +\n        `Targets M1/M2/M3 -> 2500W${needSwitch ? `\\nMain: ${mainStrategy} -> ${STRATEGY_DYNAMIC}` : ''}`;\n    return [\n        targetMsg,\n        { payload: debug },\n        needSwitch ? strategySwitchMsg(STRATEGY_DYNAMIC) : null\n    ];\n}\n\nconst now = new Date();\nlet runEnd = new Date(listMarked[nowIdx].end);\nlet lowCount = 1;\n\nfor (let i = nowIdx + 1; i < listMarked.length; i++) {\n    const iv = listMarked[i];\n    if (!iv || iv.mark !== 'low') break;\n    const ivStart = new Date(iv.start);\n    if (ivStart.getTime() - runEnd.getTime() > GAP_TOLERANCE_MS) break;\n    runEnd = new Date(iv.end);\n    lowCount++;\n}\n\nconst lowMs = Math.max(0, runEnd.getTime() - now.getTime());\nconst lowHours = lowMs / 3600000;\n\n// --- Alle batterijen op target tijdens LOW: targets -> 2500W, strategy -> Self-consumption ---\nconst allReached = soc1 >= target && soc2 >= target && soc3 >= target;\nif (allReached) {\n    const targetMsg = targetsToMax();\n    const needSwitch = mainStrategy !== STRATEGY_SELFCONS;\n    node.status({\n        fill: 'green',\n        shape: 'dot',\n        text: `Alle SOC>=${target}% - targets 2500W${needSwitch ? ' + Self-cons' : ''}`\n    });\n    const debug =\n        `Dynamic 2 V4 | Alle batterijen op target tijdens LOW\\n` +\n        `SOC M1/M2/M3: ${soc1}% / ${soc2}% / ${soc3}% | Doel: ${target}%\\n` +\n        `LOW eindigt ${runEnd.toLocaleTimeString('nl-NL')}\\n` +\n        `Targets M1/M2/M3 -> 2500W${needSwitch ? `\\nMain: ${mainStrategy} -> ${STRATEGY_SELFCONS}` : ''}`;\n    return [\n        targetMsg,\n        { payload: debug },\n        needSwitch ? strategySwitchMsg(STRATEGY_SELFCONS) : null\n    ];\n}\n\nlet powerM1 = 0, powerM2 = 0, powerM3 = 0;\nlet desiredM1 = 0, desiredM2 = 0, desiredM3 = 0;\nlet reason = '';\n\nif (lowHours <= 0) {\n    reason = 'LOW-reeks resterend 0h -> max';\n    powerM1 = soc1 >= target ? 0 : MAX_W;\n    powerM2 = soc2 >= target ? 0 : MAX_W;\n    powerM3 = soc3 >= target ? 0 : MAX_W;\n} else {\n    desiredM1 = calcPower(soc1, target, lowHours);\n    desiredM2 = calcPower(soc2, target, lowHours);\n    desiredM3 = calcPower(soc3, target, lowHours);\n    powerM1 = soc1 >= target ? 0 : clampPower(desiredM1);\n    powerM2 = soc2 >= target ? 0 : clampPower(desiredM2);\n    powerM3 = soc3 >= target ? 0 : clampPower(desiredM3);\n    reason = `Doseren over ${lowHours.toFixed(2)}h LOW (${lowCount} intervallen, eind ${runEnd.toLocaleTimeString('nl-NL')})`;\n}\n\nflow.set('target_m1', powerM1);\nflow.set('target_m2', powerM2);\nflow.set('target_m3', powerM3);\n\nnode.status({\n    fill: 'blue',\n    shape: 'dot',\n    text: `LOW tot ${runEnd.toLocaleTimeString('nl-NL')} | M1=${powerM1} M2=${powerM2} M3=${powerM3}W`\n});\n\nconst debug =\n    `Dynamic 2 V4 | ${reason}\\n` +\n    `Main: ${mainStrategy} | Sub: ${subStrategy} | mark_now: ${markNow}\\n` +\n    `SOC M1/M2/M3: ${soc1}% / ${soc2}% / ${soc3}% | Doel: ${target}%\\n` +\n    `LOW-reeks: ${lowCount} intervallen, ${lowHours.toFixed(2)}h tot ${runEnd.toLocaleTimeString('nl-NL')}\\n` +\n    `Gewenst M1/M2/M3: ${Math.round(desiredM1)}W / ${Math.round(desiredM2)}W / ${Math.round(desiredM3)}W\\n` +\n    `Target M1/M2/M3: ${powerM1}W / ${powerM2}W / ${powerM3}W`;\n\nreturn [\n    { trigger_source: 'target_update', payload: { target_m1: powerM1, target_m2: powerM2, target_m3: powerM3 } },\n    { payload: debug },\n    null\n];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1620,
+        "y": 520,
+        "wires": [
+            [
+                "bc2eb18033df1863"
+            ],
+            [
+                "058e42c6cad63035",
+                "1b60d767a36d615d"
+            ],
+            [
+                "830869bbea879a1c"
+            ]
+        ]
+    },
+    {
+        "id": "495d15118b9701df",
+        "type": "link in",
+        "z": "800bf6398da69e95",
+        "g": "d6cf9a4cc4808053",
+        "name": "Extern Dynamic 2 data in -> centrale reads",
+        "links": [
+            "3f22bd18524e5b41"
+        ],
+        "x": 585,
+        "y": 120,
+        "wires": [
+            [
+                "de5a07810fa8b758"
+            ]
+        ]
+    },
+    {
+        "id": "830869bbea879a1c",
+        "type": "api-call-service",
+        "z": "800bf6398da69e95",
+        "g": "6da8221880eefa66",
+        "name": "Dynamic 2: zet hoofdstrategie",
+        "server": "176d29a.6f648d6",
+        "version": 7,
+        "debugenabled": false,
+        "action": "input_select.select_option",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "input_select.house_battery_strategy"
+        ],
+        "labelId": [],
+        "data": "{\"option\": payload.data.option}",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "input_select",
+        "service": "select_option",
+        "x": 2750,
+        "y": 860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "176d29a.6f648d6",
+        "type": "server",
+        "name": "Home Assistant",
+        "addon": true,
+        "rejectUnauthorizedCerts": true,
+        "ha_boolean": [],
+        "connectionDelay": false,
+        "cacheJson": false,
+        "heartbeat": false,
+        "heartbeatInterval": "10",
+        "statusSeparator": "",
+        "enableGlobalContextStore": false
+    },
+    {
+        "id": "7d19b58ba1d49ca9",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-home-assistant-websocket": "0.80.3"
+        }
+    }
+]

@@ -1,0 +1,2312 @@
+title: Batterij & Zon
+views:
+  - title: Energie Sturing
+    path: energie-sturing
+    icon: mdi:lightning-bolt
+    type: sections
+    sections:
+      - type: grid
+        column_span: 1
+        square: false
+        cards:
+          - type: custom:button-card
+            show_name: false
+            show_icon: false
+            show_state: false
+            styles:
+              card:
+                - padding: 14px 16px
+                - border-radius: 14px
+                - border: 0.5px solid var(--divider-color)
+                - background: var(--card-background-color)
+                - box-shadow: var(--ha-card-box-shadow)
+              grid:
+                - grid-template-areas: '"content"'
+                - grid-template-columns: 1fr
+                - grid-template-rows: 1fr
+              custom_fields:
+                content:
+                  - width: 100%
+                refresh:
+                  - position: absolute
+                  - top: 10px
+                  - right: 12px
+            custom_fields:
+              refresh:
+                card:
+                  type: custom:button-card
+                  show_name: false
+                  show_state: false
+                  icon: mdi:refresh
+                  size: 16px
+                  double_tap_action:
+                    action: call-service
+                    service: input_button.press
+                    service_data:
+                      entity_id: input_button.house_battery_router_refresh
+                  styles:
+                    card:
+                      - background: rgba(127,127,127,0.2)
+                      - border: none
+                      - box-shadow: none
+                      - padding: 4px
+                      - height: 28px
+                      - width: 28px
+                      - border-radius: 6px
+                    icon:
+                      - color: var(--primary-text-color)
+                      - width: 16px
+                      - height: 16px
+              content: |
+                [[[
+                  const MAX_W = 2500;
+                  const PHASE_CAP_HI = 5000;
+
+                  // === GLOBALE SWIPE-DETECTIE =========================================
+                  // Eenmalig registreren. Houdt bij of de huidige touch een swipe is.
+                  if (!window.__btnTouch) {
+                    window.__btnTouch = { x: 0, y: 0, moved: false };
+                    document.addEventListener('touchstart', (e) => {
+                      const t = e.touches[0];
+                      window.__btnTouch.x = t.clientX;
+                      window.__btnTouch.y = t.clientY;
+                      window.__btnTouch.moved = false;
+                    }, { passive: true, capture: true });
+                    document.addEventListener('touchmove', (e) => {
+                      const t = e.touches[0];
+                      if (Math.abs(t.clientX - window.__btnTouch.x) > 10 ||
+                          Math.abs(t.clientY - window.__btnTouch.y) > 10) {
+                        window.__btnTouch.moved = true;
+                      }
+                    }, { passive: true, capture: true });
+                  }
+
+                  // Wrapper die acties annuleert als er een swipe gaande is.
+                  function tapGuard(action) {
+                    return `if(window.__btnTouch && window.__btnTouch.moved)return; ${action}`;
+                  }
+
+                  // === DARK/LIGHT MODE DETECTIE + PALETTE ============================
+                  function isDark() {
+                    try {
+                      const bg = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--primary-background-color').trim().toLowerCase();
+                      if (!bg) return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                      let r=255,g=255,b=255;
+                      if (bg.startsWith('#')) {
+                        const h = bg.slice(1);
+                        if (h.length === 3) {
+                          r = parseInt(h[0]+h[0],16); g = parseInt(h[1]+h[1],16); b = parseInt(h[2]+h[2],16);
+                        } else if (h.length >= 6) {
+                          r = parseInt(h.slice(0,2),16); g = parseInt(h.slice(2,4),16); b = parseInt(h.slice(4,6),16);
+                        }
+                      } else if (bg.startsWith('rgb')) {
+                        const m = bg.match(/\d+/g);
+                        if (m && m.length >= 3) { r=+m[0]; g=+m[1]; b=+m[2]; }
+                      }
+                      const luma = (0.299*r + 0.587*g + 0.114*b) / 255;
+                      return luma < 0.5;
+                    } catch (e) {
+                      return false;
+                    }
+                  }
+
+                  const DARK = isDark();
+
+                  function palette(theme) {
+                    if (DARK) {
+                      switch (theme) {
+                        case 'blue':    return { bg:'rgba(91,155,213,0.22)',  fg:'#CFE3F7', label:'#A8CDEE' };
+                        case 'green':   return { bg:'rgba(151,196,89,0.22)',  fg:'#D8EAB8', label:'#B5D680' };
+                        case 'orange':  return { bg:'rgba(239,159,39,0.22)',  fg:'#F5D6A1', label:'#EBB76A' };
+                        case 'red':     return { bg:'rgba(226,75,74,0.22)',   fg:'#F4C5C4', label:'#EC9A99' };
+                        case 'yellow':  return { bg:'rgba(255,196,12,0.20)',  fg:'#F2DA9C', label:'#E5C067' };
+                        case 'neutral': return { bg:'rgba(255,255,255,0.08)', fg:'#E6E6E6', label:'#C2C2C2' };
+                        default:        return { bg:'rgba(255,255,255,0.08)', fg:'#E6E6E6', label:'#C2C2C2' };
+                      }
+                    }
+                    switch (theme) {
+                      case 'blue':    return { bg:'#E6F1FB', fg:'#0C447C', label:'#185FA5' };
+                      case 'green':   return { bg:'#EAF3DE', fg:'#27500A', label:'#3B6D11' };
+                      case 'orange':  return { bg:'#FAEEDA', fg:'#633806', label:'#854F0B' };
+                      case 'red':     return { bg:'#FDECEC', fg:'#8A1F1F', label:'#A33A3A' };
+                      case 'yellow':  return { bg:'#FFF1CC', fg:'#8A4B00', label:'#A15C00' };
+                      case 'neutral': return { bg:'rgba(127,127,127,0.15)', fg:'var(--primary-text-color)', label:'var(--primary-text-color)' };
+                      default:        return { bg:'rgba(127,127,127,0.15)', fg:'var(--primary-text-color)', label:'var(--primary-text-color)' };
+                    }
+                  }
+
+                  function state(entity, fallback = '') {
+                    const s = states[entity]?.state;
+                    if (s === undefined || s === null || s === 'unknown' || s === 'unavailable') return fallback;
+                    return s;
+                  }
+
+                  function num(entity, fallback = 0) {
+                    const v = Number(state(entity, fallback));
+                    return Number.isFinite(v) ? v : fallback;
+                  }
+
+                  function parseTimeToMinutes(str) {
+                    if (!str || typeof str !== 'string') return null;
+                    const p = str.split(':');
+                    if (p.length < 2) return null;
+                    const h = parseInt(p[0], 10);
+                    const m = parseInt(p[1], 10);
+                    if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+                    return h * 60 + m;
+                  }
+
+                  function inWindow(nowMin, startMin, endMin) {
+                    if (startMin === null || endMin === null) return false;
+                    if (startMin <= endMin) return nowMin >= startMin && nowMin <= endMin;
+                    return nowMin >= startMin || nowMin <= endMin;
+                  }
+
+                  function remainingInWindow(nowMin, startMin, endMin) {
+                    if (startMin === null || endMin === null) return 0;
+                    if (startMin <= endMin) return Math.max(0, endMin - nowMin);
+                    if (nowMin >= startMin) return (24 * 60 - nowMin) + endMin;
+                    return Math.max(0, endMin - nowMin);
+                  }
+
+                  function isChargeText(v) {
+                    const s = String(v || '').trim().toLowerCase();
+                    return s === 'charge' || s === 'charging' || s === 'laden' ||
+                           s.includes('charge') || s.includes('charging') || s.includes('laden');
+                  }
+
+                  function isDynamicStrategy(strategy) {
+                    return ['dynamic', 'dynamic 2', 'dynamic2', 'dynamic-v2', 'dynamic_v2'].includes(strategy);
+                  }
+
+                  function shorten(v) {
+                    const s = String(v ?? '');
+                    const l = s.toLowerCase();
+                    if (l === 'self-consumption') return 'Self-cons';
+                    if (l === 'dynamic 2 charge') return 'Dyn2 Charge';
+                    return s;
+                  }
+
+                  function fmtValue(v, decimals = 1) {
+                    const n = Number(v);
+                    if (!Number.isFinite(n)) return '—';
+                    return n.toFixed(decimals);
+                  }
+
+                  function fmtTime(mins) {
+                    const h = Math.floor(mins / 60) % 24;
+                    const m = mins % 60;
+                    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+                  }
+
+                  function button(label, value, unit, bg, fg, labelColor, sub = '', icon = '', entity = '', trend = '') {
+                    const valStr = String(value ?? '');
+                    let valueSize = 17;
+                    if (valStr.length > 14) valueSize = 12;
+                    else if (valStr.length > 11) valueSize = 13;
+                    else if (valStr.length > 8) valueSize = 15;
+
+                    const subLine = sub
+                      ? `<div style="font-size:10px; color:${labelColor}; margin-top:3px; line-height:1.25; word-break:break-word;">${sub}</div>`
+                      : '';
+
+                    const iconHtml = icon
+                      ? `<ha-icon icon="${icon}" style="--mdc-icon-size:16px; width:16px; height:16px; color:${fg}; opacity:0.75; flex-shrink:0;"></ha-icon>`
+                      : '';
+
+                    const trendHtml = trend
+                      ? `<ha-icon icon="${trend}" style="--mdc-icon-size:14px; width:14px; height:14px; color:${fg}; opacity:0.85; margin-left:4px; vertical-align:middle;"></ha-icon>`
+                      : '';
+
+                    const clickable = entity
+                      ? `cursor:pointer; transition:transform 0.1s ease, box-shadow 0.1s ease;`
+                      : '';
+
+                    const fireMoreInfo = entity
+                      ? `event.stopPropagation();if(this.dataset.lock==='1')return;this.dataset.lock='1';setTimeout(()=>this.dataset.lock='0',400);this.dispatchEvent(new CustomEvent('hass-more-info',{bubbles:true,composed:true,detail:{entityId:'${entity}'}}));`
+                      : '';
+
+                    const onClickAttr = entity
+                      ? `onclick="${tapGuard(fireMoreInfo)}" ontouchend="${tapGuard(fireMoreInfo)}"`
+                      : '';
+
+                    const innerShadow = DARK
+                      ? 'inset 0 0 0 0.5px rgba(255,255,255,0.10)'
+                      : 'inset 0 0 0 0.5px rgba(255,255,255,0.35)';
+
+                    const hoverHint = entity
+                      ? `onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 2px 6px rgba(0,0,0,0.25), ${innerShadow}';"
+                         onmouseout="this.style.transform=''; this.style.boxShadow='${innerShadow}';"`
+                      : '';
+
+                    return `
+                      <div ${onClickAttr} ${hoverHint} style="
+                        background:${bg};
+                        color:${fg};
+                        border-radius:10px;
+                        padding:10px 11px;
+                        min-width:0;
+                        border:0.5px solid rgba(0,0,0,0.05);
+                        box-shadow: ${innerShadow};
+                        ${clickable}
+                      ">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                          <div style="
+                            font-size:10px;
+                            font-weight:700;
+                            color:${labelColor};
+                            text-transform:uppercase;
+                            letter-spacing:0.45px;
+                            line-height:1.2;
+                            word-break:break-word;
+                            flex:1;
+                            min-width:0;
+                          ">
+                            ${label}
+                          </div>
+                          ${iconHtml}
+                        </div>
+
+                        <div style="
+                          margin-top:3px;
+                          font-size:${valueSize}px;
+                          font-weight:700;
+                          color:${fg};
+                          line-height:1.2;
+                          word-break:break-word;
+                          hyphens:auto;
+                        ">
+                          ${value}${unit ? ` <span style="font-size:11px; font-weight:500;">${unit}</span>` : ''}${trendHtml}
+                        </div>
+
+                        ${subLine}
+                      </div>
+                    `;
+                  }
+
+                  function infoTile() {
+                    const solarToday = fmtValue(state('sensor.solar_forecast_today', ''), 1);
+                    const solarTomorrow = fmtValue(state('sensor.solar_forecast_tomorrow', ''), 1);
+
+                    const priceAllIn = fmtValue(state('sensor.frank_energie_prijzen_huidige_elektriciteitsprijs_all_in', ''), 3);
+                    const priceInclBtw = fmtValue(state('sensor.frank_energie_prijzen_huidige_elektriciteit_inkoopprijs_btw_inkoopvergoeding', ''), 3);
+
+                    const frankUrl = '/marstek-pv-add-on/frank-energie';
+
+                    const navigateFrank = tapGuard(`
+                      event.stopPropagation();
+                      event.preventDefault();
+                      if(this.dataset.lock==='1')return;
+                      this.dataset.lock='1';
+                      setTimeout(()=>this.dataset.lock='0',500);
+                      history.pushState(null, '', '${frankUrl}');
+                      window.dispatchEvent(new CustomEvent('location-changed', { composed: true }));
+                    `);
+
+                    const moreInfo = (entity) => tapGuard(`
+                      event.stopPropagation();
+                      event.preventDefault();
+                      if(this.dataset.lock==='1')return;
+                      this.dataset.lock='1';
+                      setTimeout(()=>this.dataset.lock='0',500);
+                      this.dispatchEvent(new CustomEvent('hass-more-info', {
+                        bubbles: true,
+                        composed: true,
+                        detail: { entityId: '${entity}' }
+                      }));
+                    `);
+
+                    const itemStyle = `
+                      cursor:pointer;
+                      border-radius:8px;
+                      padding:6px;
+                      margin:-6px;
+                      transition:background 0.15s ease, transform 0.12s ease;
+                      -webkit-tap-highlight-color:transparent;
+                      touch-action:manipulation;
+                      user-select:none;
+                    `;
+
+                    const p = palette('blue');
+                    const hoverBg = DARK ? 'rgba(168,205,238,0.10)' : 'rgba(24,95,165,0.08)';
+                    const innerShadow = DARK
+                      ? 'inset 0 0 0 0.5px rgba(255,255,255,0.10)'
+                      : 'inset 0 0 0 0.5px rgba(255,255,255,0.35)';
+
+                    return `
+                      <div style="
+                        background:${p.bg};
+                        color:${p.fg};
+                        border-radius:10px;
+                        padding:10px 12px;
+                        border:0.5px solid rgba(0,0,0,0.05);
+                        box-shadow: ${innerShadow};
+                      ">
+                        <div
+                          onclick="${navigateFrank}"
+                          ontouchend="${navigateFrank}"
+                          onmouseover="this.style.background='${hoverBg}'"
+                          onmouseout="this.style.background='transparent'"
+                          style="
+                            display:flex;
+                            align-items:center;
+                            justify-content:space-between;
+                            gap:8px;
+                            margin:-4px -4px 8px -4px;
+                            padding:4px;
+                            border-radius:8px;
+                            cursor:pointer;
+                            transition:background 0.15s ease;
+                            -webkit-tap-highlight-color:transparent;
+                            touch-action:manipulation;
+                            user-select:none;
+                          "
+                        >
+                          <div style="
+                            font-size:10px;
+                            font-weight:800;
+                            color:${p.label};
+                            text-transform:uppercase;
+                            letter-spacing:0.45px;
+                          ">
+                            Forecast / prijs
+                          </div>
+                          <ha-icon icon="mdi:solar-power-variant" style="
+                            --mdc-icon-size:16px;
+                            width:16px;
+                            height:16px;
+                            color:${p.label};
+                            opacity:0.85;
+                          "></ha-icon>
+                        </div>
+
+                        <div style="
+                          display:grid;
+                          grid-template-columns:repeat(2, minmax(0, 1fr));
+                          gap:12px;
+                        ">
+                          <div
+                            onclick="${moreInfo('sensor.solar_forecast_today')}"
+                            ontouchend="${moreInfo('sensor.solar_forecast_today')}"
+                            onmouseover="this.style.background='${hoverBg}'"
+                            onmouseout="this.style.background='transparent'"
+                            style="${itemStyle}"
+                          >
+                            <div style="font-size:10px; color:${p.label}; font-weight:700;">Zon vandaag</div>
+                            <div style="font-size:18px; font-weight:800; line-height:1.2; color:${p.fg};">
+                              ${solarToday} <span style="font-size:11px; font-weight:500;">kWh</span>
+                            </div>
+                          </div>
+
+                          <div
+                            onclick="${moreInfo('sensor.solar_forecast_tomorrow')}"
+                            ontouchend="${moreInfo('sensor.solar_forecast_tomorrow')}"
+                            onmouseover="this.style.background='${hoverBg}'"
+                            onmouseout="this.style.background='transparent'"
+                            style="${itemStyle}"
+                          >
+                            <div style="font-size:10px; color:${p.label}; font-weight:700;">Zon morgen</div>
+                            <div style="font-size:18px; font-weight:800; line-height:1.2; color:${p.fg};">
+                              ${solarTomorrow} <span style="font-size:11px; font-weight:500;">kWh</span>
+                            </div>
+                          </div>
+
+                          <div
+                            onclick="${moreInfo('sensor.frank_energie_prijzen_huidige_elektriciteitsprijs_all_in')}"
+                            ontouchend="${moreInfo('sensor.frank_energie_prijzen_huidige_elektriciteitsprijs_all_in')}"
+                            onmouseover="this.style.background='${hoverBg}'"
+                            onmouseout="this.style.background='transparent'"
+                            style="${itemStyle}"
+                          >
+                            <div style="font-size:10px; color:${p.label}; font-weight:700;">Prijs all-in</div>
+                            <div style="font-size:18px; font-weight:800; line-height:1.2; color:${p.fg};">
+                              € ${priceAllIn}
+                            </div>
+                          </div>
+
+                          <div
+                            onclick="${moreInfo('sensor.frank_energie_prijzen_huidige_elektriciteit_inkoopprijs_btw_inkoopvergoeding')}"
+                            ontouchend="${moreInfo('sensor.frank_energie_prijzen_huidige_elektriciteit_inkoopprijs_btw_inkoopvergoeding')}"
+                            onmouseover="this.style.background='${hoverBg}'"
+                            onmouseout="this.style.background='transparent'"
+                            style="${itemStyle}"
+                          >
+                            <div style="font-size:10px; color:${p.label}; font-weight:700;">Incl. BTW</div>
+                            <div style="font-size:18px; font-weight:800; line-height:1.2; color:${p.fg};">
+                              € ${priceInclBtw}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }
+
+                  // ==========================================================
+                  // DATA
+                  // ==========================================================
+                  const strategyRaw = state('input_select.house_battery_strategy', 'Onbekend');
+                  const strategy = String(strategyRaw).trim().toLowerCase();
+
+                  const soc_m1 = num('sensor.marstek_m1_battery_state_of_charge', 0);
+                  const soc_m2 = num('sensor.marstek_m2_battery_state_of_charge', 0);
+                  const soc_m3 = num('sensor.marstek_m3_battery_state_of_charge', 0);
+                  const soc_avg = Math.round(((soc_m1 + soc_m2 + soc_m3) / 3) * 10) / 10;
+                  const target = Math.round(num('input_number.house_battery_target_soc', 100));
+
+                  const max_m1 = Math.round(num('number.marstek_m1_max_charge_power', MAX_W));
+                  const max_m2 = Math.round(num('number.marstek_m2_max_charge_power', MAX_W));
+                  const max_m3 = Math.round(num('number.marstek_m3_max_charge_power', MAX_W));
+
+                  const p1_l1 = num('sensor.p1_meter_vermogen_fase_1', 0);
+                  const p1_l2 = num('sensor.p1_meter_vermogen_fase_2', 0);
+                  const p1_l3 = num('sensor.p1_meter_vermogen_fase_3', 0);
+
+                  const ac_m1 = num('sensor.marstek_m1_ac_power', 0);
+                  const ac_m2 = num('sensor.marstek_m2_ac_power', 0);
+                  const ac_m3 = num('sensor.marstek_m3_ac_power', 0);
+
+                  const totalBatteryPower = Math.round(ac_m1 + ac_m2 + ac_m3);
+
+                  let socTrendIcon = 'mdi:arrow-right-thin';
+                  if (totalBatteryPower < -10) socTrendIcon = 'mdi:arrow-up-thin';
+                  else if (totalBatteryPower > 10) socTrendIcon = 'mdi:arrow-down-thin';
+
+                  let batteryAction = 'standby';
+                  let batteryActionSub = '0W totaal';
+                  let batteryTheme = 'neutral';
+                  let batteryIcon = 'mdi:battery';
+
+                  if (totalBatteryPower > 10) {
+                    batteryAction = 'ontladen';
+                    batteryActionSub = `${Math.abs(totalBatteryPower)}W totaal`;
+                    batteryTheme = 'green';
+                    batteryIcon = 'mdi:battery-arrow-down';
+                  } else if (totalBatteryPower < -10) {
+                    batteryAction = 'laden';
+                    batteryActionSub = `${Math.abs(totalBatteryPower)}W totaal`;
+                    batteryTheme = 'blue';
+                    batteryIcon = 'mdi:battery-arrow-up';
+                  }
+                  const batP = palette(batteryTheme);
+
+                  const aAction = state('input_select.house_battery_strategy_timed_strat_a', '');
+                  const bAction = state('input_select.house_battery_strategy_timed_strat_b', '');
+
+                  const aStart = parseTimeToMinutes(state('input_datetime.house_battery_strategy_timed_period_a1', ''));
+                  const aEnd = parseTimeToMinutes(state('input_datetime.house_battery_strategy_timed_period_a2', ''));
+                  const bStart = parseTimeToMinutes(state('input_datetime.house_battery_strategy_timed_period_b1', ''));
+                  const bEnd = parseTimeToMinutes(state('input_datetime.house_battery_strategy_timed_period_b2', ''));
+
+                  const now = new Date();
+                  const nowMin = now.getHours() * 60 + now.getMinutes();
+
+                  let activeWindow = 'none';
+                  let activeAction = '';
+                  let remainingMin = 0;
+
+                  if (strategy === 'timed') {
+                    if (inWindow(nowMin, aStart, aEnd)) {
+                      activeWindow = 'A';
+                      activeAction = aAction;
+                      remainingMin = remainingInWindow(nowMin, aStart, aEnd);
+                    } else if (inWindow(nowMin, bStart, bEnd)) {
+                      activeWindow = 'B';
+                      activeAction = bAction;
+                      remainingMin = remainingInWindow(nowMin, bStart, bEnd);
+                    }
+                  }
+
+                  const hbcActiveSub = String(state('input_text.house_battery_strategy_active_sub_strategy', '') || '').trim();
+
+                  const unsupported = !['timed', 'dynamic', 'dynamic 2', 'dynamic2', 'dynamic-v2', 'dynamic_v2'].includes(strategy);
+                  const timedCharge = strategy === 'timed' && activeWindow !== 'none' && isChargeText(activeAction);
+                  const dynamicCharge = isDynamicStrategy(strategy) && isChargeText(hbcActiveSub);
+                  const chargeActive = timedCharge || dynamicCharge;
+
+                  function getHbcChargeBlock() {
+                    const hbc = states['sensor.hbc_energy_prices_data'];
+                    if (!hbc || !hbc.attributes) return { remMin: 0, start: null, end: null, isCharge: false };
+
+                    let intervals = hbc.attributes.list_marked;
+                    if (!Array.isArray(intervals) || intervals.length === 0) {
+                      const da = hbc.attributes.data_all;
+                      intervals = da && Array.isArray(da.list_marked) ? da.list_marked : null;
+                    }
+
+                    if (!Array.isArray(intervals) || intervals.length === 0) {
+                      return { remMin: 0, start: null, end: null, isCharge: false };
+                    }
+
+                    const nowTs = Date.now();
+
+                    const parsed = intervals
+                      .map(iv => ({
+                        start: new Date(iv.start).getTime(),
+                        end: new Date(iv.end).getTime(),
+                        mark: String(iv.mark || '').toLowerCase()
+                      }))
+                      .filter(iv => Number.isFinite(iv.start) && Number.isFinite(iv.end) && iv.end > nowTs)
+                      .sort((a, b) => a.start - b.start);
+
+                    if (parsed.length === 0) return { remMin: 0, start: null, end: null, isCharge: false };
+
+                    const current = parsed.find(iv => nowTs >= iv.start && nowTs < iv.end);
+                    if (!current) return { remMin: 0, start: null, end: null, isCharge: false };
+
+                    if (current.mark !== 'low') {
+                      return { remMin: 0, start: current.start, end: current.end, isCharge: false };
+                    }
+
+                    let blockEnd = current.end;
+
+                    for (const iv of parsed) {
+                      if (iv.start <= current.start) continue;
+
+                      const gap = iv.start - blockEnd;
+                      if (gap > 60 * 1000) break;
+                      if (iv.mark !== 'low') break;
+
+                      blockEnd = iv.end;
+                    }
+
+                    const remMin = Math.max(0, Math.round((blockEnd - nowTs) / 60000));
+
+                    return {
+                      remMin,
+                      start: current.start,
+                      end: blockEnd,
+                      isCharge: true
+                    };
+                  }
+
+                  const hbcBlock = getHbcChargeBlock();
+
+                  let displayRemainingMin = 0;
+                  let displayRemainingSub = 'geen blok';
+
+                  if (strategy === 'timed' && activeWindow !== 'none') {
+                    displayRemainingMin = remainingMin;
+                    displayRemainingSub = `venster ${activeWindow}`;
+                  } else if (isDynamicStrategy(strategy) && hbcBlock.isCharge && hbcBlock.remMin > 0) {
+                    displayRemainingMin = hbcBlock.remMin;
+                    const endDate = new Date(hbcBlock.end);
+                    const endStr = `${String(endDate.getHours()).padStart(2,'0')}:${String(endDate.getMinutes()).padStart(2,'0')}`;
+                    displayRemainingSub = `Charge tot ${endStr}`;
+                  }
+
+                  let routerBranch = 'Overige';
+                  if (timedCharge) routerBranch = 'Timed Charge';
+                  else if (dynamicCharge) routerBranch = 'Dynamic 2 Charge';
+
+                  const displayAction = isDynamicStrategy(strategy)
+                    ? (hbcActiveSub || '-')
+                    : (activeAction || '-');
+
+                  // ==========================================================
+                  // PV / NODIG
+                  // ==========================================================
+                  const pvPowerRaw = state('sensor.solaredge_modbus_ac_power', '');
+                  const pvPowerNum = Number(pvPowerRaw);
+                  const pvPower = Number.isFinite(pvPowerNum) ? Math.round(pvPowerNum) : '—';
+
+                  const pvRestRaw = state('sensor.solcast_pv_forecast_resterende_voorspelling_vandaag', '');
+                  const pvRestNum = Number(pvRestRaw);
+                  const pvRest = Number.isFinite(pvRestNum) ? pvRestNum.toFixed(2) : '—';
+                  const pvRestSub = pvRest === '—'
+                    ? 'rest onbekend'
+                    : `rest ${pvRest} kWh`;
+
+                  const BATT_KWH = 5.12;
+                  const battCount = Math.round(num('input_number.house_battery_count', 0));
+                  const socGapPct = Math.max(0, target - soc_avg);
+                  const neededNum = battCount > 0 ? (battCount * BATT_KWH * socGapPct / 100) : NaN;
+                  const needed = Number.isFinite(neededNum) ? neededNum.toFixed(2) : '—';
+                  const neededKwh = Number.isFinite(neededNum) ? neededNum : NaN;
+
+                  let etaText = Number.isFinite(neededKwh) ? 'tot doel' : 'geen data';
+
+                  if (Number.isFinite(neededKwh)) {
+                    if (neededKwh <= 0.05) {
+                      etaText = 'doel bereikt';
+                    } else if (displayRemainingMin > 0 && displayRemainingMin < 24 * 60) {
+                      const etaMins = (nowMin + displayRemainingMin) % (24 * 60);
+                      etaText = `vol ${fmtTime(etaMins)}`;
+                    } else if (totalBatteryPower < -100) {
+                      const chargeKw = Math.abs(totalBatteryPower) / 1000;
+                      const minsLeft = Math.round((neededKwh / chargeKw) * 60);
+                      if (minsLeft > 0 && minsLeft < 24 * 60) {
+                        const etaMins = (nowMin + minsLeft) % (24 * 60);
+                        etaText = `vol ~${fmtTime(etaMins)}`;
+                      }
+                    }
+                  }
+
+                  const neededSub = needed === '—'
+                    ? 'geen data'
+                    : etaText;
+
+                  // ==========================================================
+                  // STATUS
+                  // ==========================================================
+                  const anyOverload = p1_l1 > PHASE_CAP_HI || p1_l2 > PHASE_CAP_HI || p1_l3 > PHASE_CAP_HI;
+                  const anyAtCeiling = max_m1 < MAX_W || max_m2 < MAX_W || max_m3 < MAX_W;
+
+                  // ==========================================================
+                  // THEMES
+                  // ==========================================================
+                  let strategyTheme = 'neutral';
+                  let strategyIcon = 'mdi:routes';
+
+                  if (strategy === 'timed') {
+                    strategyTheme = 'orange';
+                    strategyIcon = 'mdi:timer-outline';
+                  } else if (isDynamicStrategy(strategy)) {
+                    strategyTheme = 'blue';
+                    strategyIcon = 'mdi:flash-auto';
+                  } else if (unsupported) {
+                    strategyTheme = 'red';
+                    strategyIcon = 'mdi:alert-circle-outline';
+                  }
+                  const strP = palette(strategyTheme);
+
+                  let routerTheme = 'neutral';
+                  if (unsupported) routerTheme = 'red';
+                  else if (chargeActive && soc_avg >= target) routerTheme = 'green';
+                  else if (chargeActive) routerTheme = 'blue';
+                  const rouP = palette(routerTheme);
+
+                  const socGap = target - soc_avg;
+                  let socTheme = 'green';
+                  let socIcon = 'mdi:battery-high';
+
+                  if (socGap > 20) {
+                    socTheme = 'red';
+                    socIcon = 'mdi:battery-low';
+                  } else if (socGap > 5) {
+                    socTheme = 'orange';
+                  } else if (socGap > 0) {
+                    socTheme = 'blue';
+                  }
+                  const socP = palette(socTheme);
+
+                  let actionTheme = 'neutral';
+                  let actionIcon = 'mdi:gesture-tap-button';
+                  const actionLower = String(displayAction || '').toLowerCase();
+
+                  if (isChargeText(displayAction)) {
+                    actionTheme = 'blue';
+                    actionIcon = 'mdi:battery-arrow-up';
+                  } else if (actionLower.includes('self')) {
+                    actionTheme = 'green';
+                    actionIcon = 'mdi:home-lightning-bolt';
+                  } else if (actionLower.includes('sell')) {
+                    actionTheme = 'orange';
+                    actionIcon = 'mdi:transmission-tower-export';
+                  } else if (actionLower.includes('full stop')) {
+                    actionTheme = 'red';
+                    actionIcon = 'mdi:stop-circle-outline';
+                  }
+                  const actP = palette(actionTheme);
+
+                  let remainingTheme = 'blue';
+                  if (displayRemainingMin <= 0) remainingTheme = 'neutral';
+                  else if (displayRemainingMin <= 15) remainingTheme = 'red';
+                  else if (displayRemainingMin <= 60) remainingTheme = 'orange';
+                  const remP = palette(remainingTheme);
+
+                  let guardTheme = 'green';
+                  let guardText = 'OK';
+                  let guardSub = 'geen beperking';
+                  let guardIcon = 'mdi:shield-check';
+
+                  if (anyOverload) {
+                    guardTheme = 'red';
+                    guardText = 'Overload';
+                    guardSub = 'fase > 5000W';
+                    guardIcon = 'mdi:shield-alert';
+                  } else if (anyAtCeiling) {
+                    guardTheme = 'blue';
+                    guardText = 'Plafond';
+                    guardSub = 'actief';
+                    guardIcon = 'mdi:shield-half-full';
+                  }
+                  const guP = palette(guardTheme);
+
+                  let pvTheme = 'neutral';
+                  if (Number.isFinite(pvPowerNum)) {
+                    if (pvPowerNum > 3000) pvTheme = 'yellow';
+                    else if (pvPowerNum > 1000) pvTheme = 'yellow';
+                    else if (pvPowerNum > 100) pvTheme = 'orange';
+                  }
+                  const pvP = palette(pvTheme);
+
+                  const neuP = palette('neutral');
+
+                  // ==========================================================
+                  // RENDER
+                  // ==========================================================
+                  return `
+                    <div style="width:100%;">
+                      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; padding-right:36px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                          <ha-icon icon="mdi:home-battery" style="--mdc-icon-size:22px; width:22px; height:22px; color:var(--primary-text-color); flex-shrink:0;"></ha-icon>
+                          <div>
+                            <div style="font-size:15px; font-weight:800; color:var(--primary-text-color);">Battery Router</div>
+                            <div style="font-size:10px; font-weight:600; color:var(--primary-text-color); opacity:0.7; margin-top:2px;">
+                              Status-buttons
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div style="
+                        display:grid;
+                        grid-template-columns:repeat(3, minmax(0, 1fr));
+                        gap:6px;
+                      ">
+                        ${button('Strategie', shorten(strategyRaw), '', strP.bg, strP.fg, strP.label, '', strategyIcon, 'input_select.house_battery_strategy')}
+                        ${button('Router', shorten(routerBranch), '', rouP.bg, rouP.fg, rouP.label, isDynamicStrategy(strategy) ? `HBC: ${shorten(displayAction)}` : '', 'mdi:router-network')}
+                        ${button('Actie', shorten(displayAction), '', actP.bg, actP.fg, actP.label, activeWindow !== 'none' ? `venster ${activeWindow}` : (isDynamicStrategy(strategy) ? 'Dynamic 2' : ''), actionIcon)}
+
+                        ${button('SOC', `${soc_avg}%`, '', socP.bg, socP.fg, socP.label, `Doel ${target}%`, socIcon, 'sensor.marstek_m1_battery_state_of_charge', socTrendIcon)}
+                        ${button('Batterij', batteryAction, '', batP.bg, batP.fg, batP.label, batteryActionSub, batteryIcon)}
+                        ${button('Safety Guard', guardText, '', guP.bg, guP.fg, guP.label, guardSub, guardIcon)}
+
+                        ${button('Resterend', displayRemainingMin, 'min', remP.bg, remP.fg, remP.label, displayRemainingSub, 'mdi:clock-outline', 'input_datetime.house_battery_strategy_timed_period_a1')}
+                        ${button('PV vermogen', pvPower, pvPower === '—' ? '' : 'W', pvP.bg, pvP.fg, pvP.label, pvRestSub, 'mdi:solar-power-variant', 'sensor.solaredge_modbus_ac_power')}
+                        ${button('Nodig', needed, needed === '—' ? '' : 'kWh', neuP.bg, neuP.fg, neuP.label, neededSub, 'mdi:battery-clock')}
+
+                        <div style="grid-column:1 / -1;">
+                          ${infoTile()}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                ]]]
+          - type: custom:button-card
+            show_name: false
+            show_icon: false
+            show_state: false
+            styles:
+              card:
+                - padding: 14px 16px
+                - border-radius: 14px
+                - border: 0.5px solid var(--divider-color)
+                - background: var(--card-background-color)
+                - box-shadow: var(--ha-card-box-shadow)
+              grid:
+                - grid-template-areas: '"content"'
+                - grid-template-columns: 1fr
+                - grid-template-rows: 1fr
+              custom_fields:
+                content:
+                  - width: 100%
+                  - text-align: left
+                  - justify-self: stretch
+            custom_fields:
+              content: |
+                [[[
+                  const NOM_MIN = -6000;
+                  const NOM_MAX = 6000;
+                  const NOM_GREEN_BAND = 50;
+
+                  // === DARK MODE DETECTIE ============================
+                  function isDark() {
+                    try {
+                      const bg = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--primary-background-color').trim().toLowerCase();
+                      if (!bg) return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                      let r=255,g=255,b=255;
+                      if (bg.startsWith('#')) {
+                        const h = bg.slice(1);
+                        if (h.length === 3) {
+                          r = parseInt(h[0]+h[0],16); g = parseInt(h[1]+h[1],16); b = parseInt(h[2]+h[2],16);
+                        } else if (h.length >= 6) {
+                          r = parseInt(h.slice(0,2),16); g = parseInt(h.slice(2,4),16); b = parseInt(h.slice(4,6),16);
+                        }
+                      } else if (bg.startsWith('rgb')) {
+                        const m = bg.match(/\d+/g);
+                        if (m && m.length >= 3) { r=+m[0]; g=+m[1]; b=+m[2]; }
+                      }
+                      const luma = (0.299*r + 0.587*g + 0.114*b) / 255;
+                      return luma < 0.5;
+                    } catch (e) { return false; }
+                  }
+                  const DARK = isDark();
+
+                  function palette(theme) {
+                    if (DARK) {
+                      switch (theme) {
+                        case 'blue':    return { bg:'rgba(91,155,213,0.22)',  fg:'#CFE3F7', label:'#A8CDEE' };
+                        case 'green':   return { bg:'rgba(151,196,89,0.22)',  fg:'#D8EAB8', label:'#B5D680' };
+                        case 'orange':  return { bg:'rgba(239,159,39,0.22)',  fg:'#F5D6A1', label:'#EBB76A' };
+                        case 'red':     return { bg:'rgba(226,75,74,0.22)',   fg:'#F4C5C4', label:'#EC9A99' };
+                        case 'neutral': return { bg:'rgba(255,255,255,0.08)', fg:'#E6E6E6', label:'#C2C2C2' };
+                        default:        return { bg:'rgba(255,255,255,0.08)', fg:'#E6E6E6', label:'#C2C2C2' };
+                      }
+                    }
+                    switch (theme) {
+                      case 'blue':    return { bg:'#E6F1FB', fg:'#0C447C', label:'#185FA5' };
+                      case 'green':   return { bg:'#EAF3DE', fg:'#27500A', label:'#3B6D11' };
+                      case 'orange':  return { bg:'#FAEEDA', fg:'#633806', label:'#854F0B' };
+                      case 'red':     return { bg:'#FDECEC', fg:'#8A1F1F', label:'#A33A3A' };
+                      case 'neutral': return { bg:'rgba(127,127,127,0.15)', fg:'var(--primary-text-color)', label:'var(--primary-text-color)' };
+                      default:        return { bg:'rgba(127,127,127,0.15)', fg:'var(--primary-text-color)', label:'var(--primary-text-color)' };
+                    }
+                  }
+
+                  // Track-kleuren voor balken — werken in beide modes
+                  function trackBlue()   { return DARK ? 'rgba(91,155,213,0.18)'  : '#E6F1FB'; }
+                  function trackGreen()  { return DARK ? 'rgba(151,196,89,0.18)'  : '#EAF3DE'; }
+                  function trackRed()    { return DARK ? 'rgba(226,75,74,0.18)'   : '#FDECEC'; }
+                  function trackOrange() { return DARK ? 'rgba(239,159,39,0.18)'  : '#FAEEDA'; }
+
+                  function state(entity, fallback = '') {
+                    const s = states[entity]?.state;
+                    if (s === undefined || s === null || s === 'unknown' || s === 'unavailable') return fallback;
+                    return s;
+                  }
+
+                  function num(entity, fallback = 0) {
+                    const v = Number(state(entity, fallback));
+                    return Number.isFinite(v) ? v : fallback;
+                  }
+
+                  function badge(text, bg, fg) {
+                    return `
+                      <span style="
+                        background:${bg};
+                        color:${fg};
+                        font-size:10px;
+                        font-weight:800;
+                        padding:4px 9px;
+                        border-radius:999px;
+                        white-space:nowrap;
+                        line-height:1.2;
+                      ">
+                        ${text}
+                      </span>
+                    `;
+                  }
+
+                  function rowLabel(icon, text, color) {
+                    return `
+                      <div style="
+                        font-size:10px;
+                        font-weight:800;
+                        color:var(--primary-text-color);
+                        text-transform:uppercase;
+                        display:flex;
+                        align-items:center;
+                        gap:5px;
+                        white-space:nowrap;
+                        min-width:0;
+                      ">
+                        <ha-icon icon="${icon}" style="--mdc-icon-size:14px; color:${color}; flex:0 0 14px;"></ha-icon>
+                        <span style="line-height:1;">${text}</span>
+                      </div>
+                    `;
+                  }
+
+                  function barLabel(valueText, fillStart, fillEnd, fillWidth, isPositive, barWidthEstPx) {
+                    const charW = 7;
+                    const textW = valueText.length * charW;
+                    const barW = barWidthEstPx || 300;
+                    const textPct = (textW / barW) * 100;
+
+                    if (fillWidth >= textPct + 3) {
+                      const mid = (fillStart + fillEnd) / 2;
+                      return `
+                        <span style="
+                          position:absolute;
+                          left:${mid}%;
+                          top:50%;
+                          transform:translate(-50%,-50%);
+                          font-size:11px;
+                          font-weight:800;
+                          color:#FFF;
+                          text-shadow:0 1px 2px rgba(0,0,0,0.55);
+                          white-space:nowrap;
+                        ">
+                          ${valueText}
+                        </span>
+                      `;
+                    }
+
+                    const sidePct = isPositive ? fillEnd : fillStart;
+                    const transform = isPositive ? 'translateY(-50%)' : 'translate(-100%,-50%)';
+                    const pad = isPositive ? 'padding-left:4px;' : 'padding-right:4px;';
+
+                    return `
+                      <span style="
+                        position:absolute;
+                        left:${sidePct}%;
+                        top:50%;
+                        transform:${transform};
+                        font-size:11px;
+                        font-weight:800;
+                        color:var(--primary-text-color);
+                        white-space:nowrap;
+                        ${pad}
+                      ">
+                        ${valueText}
+                      </span>
+                    `;
+                  }
+
+                  function nomBar(totalW) {
+                    const p = Math.round(totalW);
+
+                    const range = NOM_MAX - NOM_MIN;
+                    const zeroPct = (-NOM_MIN / range) * 100;
+
+                    const clamped = Math.max(NOM_MIN, Math.min(NOM_MAX, p));
+                    const posPct = ((clamped - NOM_MIN) / range) * 100;
+
+                    const fillStart = p >= 0 ? zeroPct : posPct;
+                    const fillEnd = p >= 0 ? posPct : zeroPct;
+                    const fillWidth = Math.max(0, fillEnd - fillStart);
+
+                    const greenLoPct = ((-NOM_GREEN_BAND - NOM_MIN) / range) * 100;
+                    const greenHiPct = (( NOM_GREEN_BAND - NOM_MIN) / range) * 100;
+
+                    let color = '#97C459';
+                    let valueText = `${p}W`;
+
+                    if (p > NOM_GREEN_BAND) {
+                      color = '#E24B4A';
+                      valueText = `${Math.abs(p)}W`;
+                    } else if (p < -NOM_GREEN_BAND) {
+                      color = '#5B9BD5';
+                      valueText = `${Math.abs(p)}W`;
+                    }
+
+                    const zeroTextColor = DARK ? '#E6E6E6' : '#2C2C2A';
+
+                    let valueHtml = '';
+                    if (Math.abs(p) <= NOM_GREEN_BAND) {
+                      valueHtml = `
+                        <span style="
+                          position:absolute;
+                          left:${zeroPct}%;
+                          top:50%;
+                          transform:translate(-50%,-50%);
+                          font-size:11px;
+                          font-weight:800;
+                          color:${zeroTextColor};
+                          white-space:nowrap;
+                        ">
+                          ${valueText}
+                        </span>
+                      `;
+                    } else {
+                      valueHtml = barLabel(valueText, fillStart, fillEnd, fillWidth, p >= 0, 300);
+                    }
+
+                    return `
+                      <div style="
+                        position:relative;
+                        height:24px;
+                        border-radius:7px;
+                        overflow:hidden;
+                        background:rgba(127,127,127,0.2);
+                      ">
+                        <div style="position:absolute; left:0; top:0; bottom:0; width:${zeroPct}%; background:${trackBlue()};"></div>
+                        <div style="position:absolute; left:${zeroPct}%; top:0; bottom:0; width:${100-zeroPct}%; background:${trackRed()};"></div>
+
+                        <div style="
+                          position:absolute;
+                          left:${greenLoPct}%;
+                          top:0;
+                          bottom:0;
+                          width:${greenHiPct-greenLoPct}%;
+                          background:${trackGreen()};
+                        "></div>
+
+                        <div style="
+                          position:absolute;
+                          left:${fillStart}%;
+                          top:0;
+                          bottom:0;
+                          width:${fillWidth}%;
+                          background:${color};
+                          transition:left 0.3s,width 0.3s;
+                        "></div>
+
+                        <div style="
+                          position:absolute;
+                          left:${zeroPct}%;
+                          top:-2px;
+                          bottom:-2px;
+                          width:2px;
+                          background:var(--primary-text-color);
+                          opacity:0.55;
+                        "></div>
+
+                        ${valueHtml}
+                      </div>
+
+                      <div style="
+                        position:relative;
+                        height:12px;
+                        margin-top:4px;
+                        font-size:8px;
+                        font-weight:700;
+                        color:var(--primary-text-color);
+                        opacity:0.7;
+                      ">
+                        <span style="position:absolute; left:0;">export ${Math.abs(NOM_MIN)}</span>
+                        <span style="position:absolute; left:${zeroPct}%; transform:translateX(-50%);">0</span>
+                        <span style="position:absolute; right:0;">import ${NOM_MAX}</span>
+                      </div>
+                    `;
+                  }
+
+                  function smallMetric(label, value, unit, bg, fg, icon) {
+                    const innerShadow = DARK
+                      ? 'inset 0 0 0 0.5px rgba(255,255,255,0.10)'
+                      : 'inset 0 0 0 0.5px rgba(255,255,255,0.35)';
+                    return `
+                      <div style="
+                        background:${bg};
+                        color:${fg};
+                        border-radius:10px;
+                        padding:9px 10px;
+                        border:0.5px solid rgba(0,0,0,0.05);
+                        box-shadow:${innerShadow};
+                        min-width:0;
+                      ">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                          <div style="min-width:0;">
+                            <div style="
+                              font-size:10px;
+                              font-weight:800;
+                              text-transform:uppercase;
+                              color:${fg};
+                              opacity:0.75;
+                              white-space:nowrap;
+                              overflow:hidden;
+                              text-overflow:ellipsis;
+                            ">
+                              ${label}
+                            </div>
+                            <div style="
+                              margin-top:3px;
+                              font-size:16px;
+                              font-weight:800;
+                              color:${fg};
+                              white-space:nowrap;
+                              overflow:hidden;
+                              text-overflow:ellipsis;
+                            ">
+                              ${value}<span style="font-size:11px; font-weight:600;"> ${unit}</span>
+                            </div>
+                          </div>
+                          <ha-icon icon="${icon}" style="--mdc-icon-size:18px; color:${fg}; opacity:0.8;"></ha-icon>
+                        </div>
+                      </div>
+                    `;
+                  }
+
+                  const p1Total = Math.round(num('sensor.p1_meter_vermogen', 0));
+
+                  let mode = 'NoM';
+                  let modeSub = 'nul-op-de-meter';
+                  let modeTheme = 'green';
+                  let modeIcon = 'mdi:scale-balance';
+
+                  if (p1Total > NOM_GREEN_BAND) {
+                    mode = 'Import';
+                    modeSub = 'netafname';
+                    modeTheme = 'red';
+                    modeIcon = 'mdi:transmission-tower-import';
+                  } else if (p1Total < -NOM_GREEN_BAND) {
+                    mode = 'Export';
+                    modeSub = 'teruglevering';
+                    modeTheme = 'blue';
+                    modeIcon = 'mdi:transmission-tower-export';
+                  }
+                  const modeP = palette(modeTheme);
+
+                  const absPower = Math.abs(p1Total);
+                  const nomDeviation = Math.max(0, absPower - NOM_GREEN_BAND);
+
+                  let nomBadge;
+                  if (p1Total > NOM_GREEN_BAND) {
+                    const p = palette('red');
+                    nomBadge = badge(`Import ${p1Total}W`, p.bg, p.fg);
+                  } else if (p1Total < -NOM_GREEN_BAND) {
+                    const p = palette('blue');
+                    nomBadge = badge(`Export ${Math.abs(p1Total)}W`, p.bg, p.fg);
+                  } else {
+                    const p = palette('green');
+                    nomBadge = badge('NoM', p.bg, p.fg);
+                  }
+
+                  const greenP = palette('green');
+                  const orangeP = palette('orange');
+                  const neuP = palette('neutral');
+
+                  return `
+                    <div style="width:100%;">
+                      <div style="
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        gap:10px;
+                        margin-bottom:14px;
+                        text-align:left;
+                      ">
+                        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                          <ha-icon icon="mdi:meter-electric-outline" style="
+                            --mdc-icon-size:22px;
+                            width:22px;
+                            height:22px;
+                            color:var(--primary-text-color);
+                            flex:0 0 22px;
+                          "></ha-icon>
+
+                          <div style="min-width:0; text-align:left;">
+                            <div style="
+                              font-size:15px;
+                              font-weight:800;
+                              color:var(--primary-text-color);
+                              line-height:1.2;
+                            ">
+                              Nul-op-de-meter
+                            </div>
+                            <div style="
+                              font-size:10px;
+                              font-weight:600;
+                              color:var(--primary-text-color);
+                              opacity:0.7;
+                              margin-top:2px;
+                              line-height:1.2;
+                            ">
+                              sensor.p1_meter_vermogen
+                            </div>
+                          </div>
+                        </div>
+
+                        <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                          ${nomBadge}
+                        </div>
+                      </div>
+
+                      <div style="
+                        padding:12px 13px;
+                        background:rgba(127,127,127,0.08);
+                        border-radius:12px;
+                        border:1px solid var(--divider-color);
+                        border-left:7px solid ${p1Total > NOM_GREEN_BAND ? '#E24B4A' : p1Total < -NOM_GREEN_BAND ? '#5B9BD5' : '#97C459'};
+                      ">
+                        <div style="
+                          display:flex;
+                          align-items:center;
+                          justify-content:space-between;
+                          gap:8px;
+                          margin-bottom:12px;
+                        ">
+                          <div style="min-width:0;">
+                            <div style="
+                              font-size:14px;
+                              font-weight:800;
+                              color:var(--primary-text-color);
+                              line-height:1.2;
+                            ">
+                              ${mode}
+                            </div>
+                            <div style="
+                              font-size:10px;
+                              font-weight:700;
+                              color:var(--primary-text-color);
+                              opacity:0.7;
+                              margin-top:2px;
+                            ">
+                              ${modeSub}
+                            </div>
+                          </div>
+
+                          ${badge(`${p1Total}W`, modeP.bg, modeP.fg)}
+                        </div>
+
+                        <div style="
+                          display:grid;
+                          grid-template-columns:minmax(60px, 80px) 1fr;
+                          gap:6px 8px;
+                          align-items:center;
+                          margin-bottom:10px;
+                        ">
+                          ${rowLabel(modeIcon, 'NoM', modeP.fg)}
+                          <div>${nomBar(p1Total)}</div>
+                        </div>
+
+                        <div style="
+                          display:grid;
+                          grid-template-columns:repeat(3, minmax(0, 1fr));
+                          gap:8px;
+                          margin-top:12px;
+                        ">
+                          ${smallMetric('Actueel', p1Total, 'W', modeP.bg, modeP.fg, modeIcon)}
+                          ${smallMetric('Afwijking', nomDeviation, 'W', nomDeviation === 0 ? greenP.bg : orangeP.bg, nomDeviation === 0 ? greenP.fg : orangeP.fg, 'mdi:target')}
+                          ${smallMetric('Zone', `±${NOM_GREEN_BAND}`, 'W', neuP.bg, neuP.fg, 'mdi:vector-radius')}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                ]]]
+      - type: grid
+        column_span: 2
+        square: false
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:button-card
+                show_name: false
+                show_icon: false
+                show_state: false
+                styles:
+                  card:
+                    - padding: 14px 16px
+                    - border-radius: 14px
+                    - border: 0.5px solid var(--divider-color)
+                    - background: var(--card-background-color)
+                    - box-shadow: var(--ha-card-box-shadow)
+                  grid:
+                    - grid-template-areas: '"content"'
+                    - grid-template-columns: 1fr
+                    - grid-template-rows: 1fr
+                  custom_fields:
+                    content:
+                      - width: 100%
+                custom_fields:
+                  content: |
+                    [[[
+                      const MAX_W = 2500;
+                      const DISCHARGE_SCALE = 1500;
+                      const CHARGE_SCALE = 2500;
+                      const PHASE_MIN = -1500;
+                      const PHASE_MAX = 6000;
+                      const PHASE_CAP_LO = 4500;
+                      const PHASE_CAP_HI = 5000;
+
+                      // === DARK MODE DETECTIE ============================
+                      function isDark() {
+                        try {
+                          const bg = getComputedStyle(document.documentElement)
+                            .getPropertyValue('--primary-background-color').trim().toLowerCase();
+                          if (!bg) return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                          let r=255,g=255,b=255;
+                          if (bg.startsWith('#')) {
+                            const h = bg.slice(1);
+                            if (h.length === 3) {
+                              r = parseInt(h[0]+h[0],16); g = parseInt(h[1]+h[1],16); b = parseInt(h[2]+h[2],16);
+                            } else if (h.length >= 6) {
+                              r = parseInt(h.slice(0,2),16); g = parseInt(h.slice(2,4),16); b = parseInt(h.slice(4,6),16);
+                            }
+                          } else if (bg.startsWith('rgb')) {
+                            const m = bg.match(/\d+/g);
+                            if (m && m.length >= 3) { r=+m[0]; g=+m[1]; b=+m[2]; }
+                          }
+                          const luma = (0.299*r + 0.587*g + 0.114*b) / 255;
+                          return luma < 0.5;
+                        } catch (e) { return false; }
+                      }
+                      const DARK = isDark();
+
+                      function palette(theme) {
+                        if (DARK) {
+                          switch (theme) {
+                            case 'blue':    return { bg:'rgba(91,155,213,0.22)',  fg:'#CFE3F7', label:'#A8CDEE' };
+                            case 'green':   return { bg:'rgba(151,196,89,0.22)',  fg:'#D8EAB8', label:'#B5D680' };
+                            case 'orange':  return { bg:'rgba(239,159,39,0.22)',  fg:'#F5D6A1', label:'#EBB76A' };
+                            case 'red':     return { bg:'rgba(226,75,74,0.22)',   fg:'#F4C5C4', label:'#EC9A99' };
+                            case 'neutral': return { bg:'rgba(255,255,255,0.08)', fg:'#E6E6E6', label:'#C2C2C2' };
+                            default:        return { bg:'rgba(255,255,255,0.08)', fg:'#E6E6E6', label:'#C2C2C2' };
+                          }
+                        }
+                        switch (theme) {
+                          case 'blue':    return { bg:'#E6F1FB', fg:'#0C447C', label:'#185FA5' };
+                          case 'green':   return { bg:'#EAF3DE', fg:'#27500A', label:'#3B6D11' };
+                          case 'orange':  return { bg:'#FAEEDA', fg:'#633806', label:'#854F0B' };
+                          case 'red':     return { bg:'#FDECEC', fg:'#8A1F1F', label:'#A33A3A' };
+                          case 'neutral': return { bg:'rgba(127,127,127,0.15)', fg:'var(--primary-text-color)', label:'var(--primary-text-color)' };
+                          default:        return { bg:'rgba(127,127,127,0.15)', fg:'var(--primary-text-color)', label:'var(--primary-text-color)' };
+                        }
+                      }
+
+                      function trackBlue()   { return DARK ? 'rgba(91,155,213,0.18)'  : '#E6F1FB'; }
+                      function trackGreen()  { return DARK ? 'rgba(151,196,89,0.18)'  : '#EAF3DE'; }
+                      function trackOrange() { return DARK ? 'rgba(239,159,39,0.18)'  : '#FAEEDA'; }
+                      function trackRed()    { return DARK ? 'rgba(226,75,74,0.18)'   : '#FDECEC'; }
+
+                      function state(entity, fallback = '') {
+                        const s = states[entity]?.state;
+                        if (s === undefined || s === null || s === 'unknown' || s === 'unavailable') return fallback;
+                        return s;
+                      }
+
+                      function num(entity, fallback = 0) {
+                        const v = Number(state(entity, fallback));
+                        return Number.isFinite(v) ? v : fallback;
+                      }
+
+                      function badge(text, bg, fg) {
+                        return `<span style="background:${bg}; color:${fg}; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap; line-height:1.2;">${text}</span>`;
+                      }
+
+                      function rowLabel(icon, text, color) {
+                        return `
+                          <div style="font-size:10px; font-weight:800; color:var(--primary-text-color); text-transform:uppercase; display:flex; align-items:center; gap:5px; white-space:nowrap; min-width:0;">
+                            <ha-icon icon="${icon}" style="--mdc-icon-size:14px; color:${color}; flex:0 0 14px;"></ha-icon>
+                            <span style="line-height:1;">${text}</span>
+                          </div>
+                        `;
+                      }
+
+                      function valueBox(text, fg) {
+                        return `
+                          <div style="
+                            min-width:54px;
+                            padding:3px 8px;
+                            background:rgba(127,127,127,0.18);
+                            color:${fg || 'var(--primary-text-color)'};
+                            font-size:11px;
+                            font-weight:800;
+                            border-radius:6px;
+                            text-align:center;
+                            line-height:1.2;
+                            white-space:nowrap;
+                            flex-shrink:0;
+                          ">${text}</div>
+                        `;
+                      }
+
+                      function socGradient(soc) {
+                        if (soc < 30) return '#E24B4A';
+                        if (soc < 80) return '#EF9F27';
+                        return '#97C459';
+                      }
+
+                      function batteryStatus(acPower) {
+                        const ac = Math.round(acPower);
+                        if (ac > 10) {
+                          const p = palette('green');
+                          return { text: 'Ontlaadt', color: p.fg, bg: p.bg, border: '#97C459', mode: 'discharge' };
+                        }
+                        if (ac < -10) {
+                          const p = palette('blue');
+                          return { text: 'Laadt', color: p.fg, bg: p.bg, border: '#5B9BD5', mode: 'charge' };
+                        }
+                        const p = palette('neutral');
+                        return { text: 'Standby', color: p.fg, bg: p.bg, border: 'var(--divider-color)', mode: 'standby' };
+                      }
+
+                      function phaseStatus(p1W, currMax) {
+                        const p1 = Math.round(p1W);
+                        if (p1 > PHASE_CAP_HI) { const p = palette('red');    return { text: 'Overload',  bg: p.bg, fg: p.fg, show: true }; }
+                        if (currMax < MAX_W)   { const p = palette('orange'); return { text: 'Throttled', bg: p.bg, fg: p.fg, show: true }; }
+                        if (p1 >= PHASE_CAP_LO){ const p = palette('orange'); return { text: 'Watching',  bg: p.bg, fg: p.fg, show: true }; }
+                        const p = palette('green');
+                        return { text: 'OK', bg: p.bg, fg: p.fg, show: false };
+                      }
+
+                      function socBar(soc, acPower, target, uidSeed) {
+                        const socInt = Math.max(0, Math.min(100, Math.round(soc)));
+                        const status = batteryStatus(acPower);
+                        const ac = Math.round(acPower);
+                        const animVisible = Math.abs(ac) > 10 && socInt > 0;
+                        const uid = `soc_${uidSeed}_${Math.random().toString(36).substr(2, 9)}`;
+
+                        const markerColor = DARK ? '#A8CDEE' : '#0C447C';
+                        const targetMarker = target > 0 && target <= 100
+                          ? `<div style="position:absolute; left:${target}%; top:-3px; bottom:-3px; width:2px; background:${markerColor}; opacity:0.85; z-index:4;"></div>`
+                          : '';
+
+                        const animCss = animVisible ? `
+                          <style>
+                            @keyframes ${uid}_c { 0%{left:-35%;opacity:0;} 20%{opacity:1;} 100%{left:100%;opacity:0;} }
+                            @keyframes ${uid}_d { 0%{left:100%;opacity:0;} 20%{opacity:1;} 100%{left:-35%;opacity:0;} }
+                            .${uid}_p {
+                              position:absolute;
+                              top:0;
+                              bottom:0;
+                              width:35%;
+                              background:linear-gradient(90deg,transparent,rgba(255,255,255,0.90),transparent);
+                              animation:${status.mode === 'charge' ? uid + '_c' : uid + '_d'} 2.3s linear infinite;
+                              pointer-events:none;
+                            }
+                          </style>
+                        ` : '';
+
+                        return `
+                          ${animCss}
+                          <div style="height:22px; background:rgba(127,127,127,0.22); border-radius:6px; position:relative; overflow:hidden;">
+                            <div style="position:absolute; left:0; top:0; bottom:0; width:${socInt}%; background:${socGradient(socInt)}; overflow:hidden;">
+                              ${animVisible ? `<div class="${uid}_p"></div>` : ''}
+                            </div>
+                            ${targetMarker}
+                          </div>
+                        `;
+                      }
+
+                      function batteryPowerBar(acPower) {
+                        const raw = Math.round(acPower);
+                        const visual = raw * -1;
+                        const range = DISCHARGE_SCALE + CHARGE_SCALE;
+                        const zeroPct = (DISCHARGE_SCALE / range) * 100;
+                        const clamped = Math.max(-DISCHARGE_SCALE, Math.min(CHARGE_SCALE, visual));
+                        const posPct = ((clamped + DISCHARGE_SCALE) / range) * 100;
+                        const fillStart = visual >= 0 ? zeroPct : posPct;
+                        const fillEnd = visual >= 0 ? posPct : zeroPct;
+                        const fillWidth = Math.max(0, fillEnd - fillStart);
+                        const status = batteryStatus(raw);
+
+                        return `
+                          <div style="position:relative; height:22px; border-radius:6px; overflow:hidden; background:rgba(127,127,127,0.22);">
+                            <div style="position:absolute; left:0; top:0; bottom:0; width:${zeroPct}%; background:${trackGreen()};"></div>
+                            <div style="position:absolute; left:${zeroPct}%; top:0; bottom:0; width:${100 - zeroPct}%; background:${trackBlue()};"></div>
+                            <div style="position:absolute; left:${fillStart}%; top:0; bottom:0; width:${fillWidth}%; background:${status.border}; transition:left 0.3s,width 0.3s;"></div>
+                            <div style="position:absolute; left:${zeroPct}%; top:-2px; bottom:-2px; width:1px; background:var(--primary-text-color); opacity:0.45;"></div>
+                          </div>
+                          <div style="position:relative; height:10px; margin-top:3px; font-size:8px; font-weight:600; color:var(--primary-text-color); opacity:0.7;">
+                            <span style="position:absolute; left:0;">1500</span>
+                            <span style="position:absolute; left:${zeroPct}%; transform:translateX(-50%);">0</span>
+                            <span style="position:absolute; right:0;">2500</span>
+                          </div>
+                        `;
+                      }
+
+                      function phaseBar(p1W) {
+                        const p1 = Math.round(p1W);
+                        const range = PHASE_MAX - PHASE_MIN;
+                        const zeroPct = (-PHASE_MIN / range) * 100;
+                        const loPct = ((PHASE_CAP_LO - PHASE_MIN) / range) * 100;
+                        const hiPct = ((PHASE_CAP_HI - PHASE_MIN) / range) * 100;
+                        const clamped = Math.max(PHASE_MIN, Math.min(PHASE_MAX, p1));
+                        const posPct = ((clamped - PHASE_MIN) / range) * 100;
+                        const fillStart = p1 >= 0 ? zeroPct : posPct;
+                        const fillEnd = p1 >= 0 ? posPct : zeroPct;
+                        const fillWidth = Math.max(0, fillEnd - fillStart);
+
+                        let color = '#97C459';
+                        if (p1 < 0) color = '#5B9BD5';
+                        if (p1 > PHASE_CAP_LO) color = '#EF9F27';
+                        if (p1 > PHASE_CAP_HI) color = '#E24B4A';
+
+                        const tickStyle = 'position:absolute; top:0; bottom:0; width:1px; opacity:0.45;';
+
+                        return `
+                          <div style="position:relative; height:22px; border-radius:6px; overflow:hidden; background:rgba(127,127,127,0.22);">
+                            <div style="position:absolute; left:0; top:0; bottom:0; width:${zeroPct}%; background:${trackBlue()};"></div>
+                            <div style="position:absolute; left:${zeroPct}%; top:0; bottom:0; width:${loPct - zeroPct}%; background:${trackGreen()};"></div>
+                            <div style="position:absolute; left:${loPct}%; top:0; bottom:0; width:${hiPct - loPct}%; background:${trackOrange()};"></div>
+                            <div style="position:absolute; left:${hiPct}%; top:0; bottom:0; width:${100 - hiPct}%; background:${trackRed()};"></div>
+                            <div style="position:absolute; left:${fillStart}%; top:0; bottom:0; width:${fillWidth}%; background:${color}; transition:left 0.3s,width 0.3s;"></div>
+                            <div style="${tickStyle} left:${zeroPct}%; background:var(--primary-text-color);"></div>
+                            <div style="${tickStyle} left:${loPct}%; background:#EF9F27;"></div>
+                            <div style="${tickStyle} left:${hiPct}%; background:#E24B4A;"></div>
+                          </div>
+                          <div style="position:relative; height:10px; margin-top:3px; font-size:8px; font-weight:600; color:var(--primary-text-color); opacity:0.7;">
+                            <span style="position:absolute; left:0;">−1500</span>
+                            <span style="position:absolute; left:${zeroPct}%; transform:translateX(-50%);">0</span>
+                            <span style="position:absolute; right:0;">6000</span>
+                          </div>
+                        `;
+                      }
+
+                      function barRow(labelHtml, valuePillHtml, barHtml) {
+                        return `
+                          <div style="display:grid; grid-template-columns:minmax(60px, 80px) auto 1fr; gap:6px 8px; align-items:center;">
+                            ${labelHtml}
+                            ${valuePillHtml}
+                            <div>${barHtml}</div>
+                          </div>
+                        `;
+                      }
+
+                      function combinedRow(batName, phaseName, soc, acPower, p1W, currMax, target) {
+                        const ac = Math.round(acPower);
+                        const p1 = Math.round(p1W);
+                        const socInt = Math.max(0, Math.min(100, Math.round(soc)));
+                        const batStatus = batteryStatus(ac);
+                        const phStatus = phaseStatus(p1, currMax);
+
+                        let badges = badge(batStatus.text, batStatus.bg, batStatus.color);
+                        if (phStatus.show) badges += ' ' + badge(phStatus.text, phStatus.bg, phStatus.fg);
+
+                        const orangeP = palette('orange');
+                        const warning = currMax < MAX_W
+                          ? `<div style="margin-top:8px; font-size:10px; font-weight:700; color:${orangeP.fg}; background:${orangeP.bg}; padding:5px 7px; border-radius:6px;">⚠ Safety Guard heeft max charge teruggeregeld</div>`
+                          : '';
+
+                        // Tekstkleur voor value-pill: kleur per balk
+                        let phaseColor = palette('green').fg;
+                        if (p1 < 0) phaseColor = palette('blue').fg;
+                        else if (p1 > PHASE_CAP_HI) phaseColor = palette('red').fg;
+                        else if (p1 > PHASE_CAP_LO) phaseColor = palette('orange').fg;
+
+                        let powerColor = 'var(--primary-text-color)';
+                        if (ac > 10) powerColor = palette('green').fg;
+                        else if (ac < -10) powerColor = palette('blue').fg;
+
+                        return `
+                          <div style="padding:12px 13px; background:rgba(127,127,127,0.08); border-radius:12px; border:1px solid var(--divider-color); border-left:7px solid ${batStatus.border};">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                              <span style="font-size:14px; font-weight:800; color:var(--primary-text-color);">${batName} op ${phaseName}</span>
+                              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end;">${badges}</div>
+                            </div>
+
+                            <div style="margin-bottom:6px;">
+                              ${(() => {
+                                let socIcon = 'mdi:battery-charging-high';
+                                let socIconColor = '#97C459';
+                                if (socInt < 30) { socIcon = 'mdi:battery-charging-low'; socIconColor = '#E24B4A'; }
+                                else if (socInt < 80) { socIcon = 'mdi:battery-charging-medium'; socIconColor = '#EF9F27'; }
+                                return barRow(
+                                  rowLabel(socIcon, 'SOC', socIconColor),
+                                  valueBox(`${socInt}%`),
+                                  socBar(soc, ac, target, batName)
+                                );
+                              })()}
+                            </div>
+
+                            <div style="margin-bottom:6px;">
+                              ${barRow(
+                                rowLabel('mdi:flash', 'Batterij', '#97C459'),
+                                valueBox(`${Math.abs(ac)}W`, powerColor),
+                                batteryPowerBar(ac)
+                              )}
+                            </div>
+
+                            <div>
+                              ${barRow(
+                                rowLabel('mdi:transmission-tower', 'Fase', '#E24B4A'),
+                                valueBox(`${Math.abs(p1)}W`, phaseColor),
+                                phaseBar(p1)
+                              )}
+                            </div>
+
+                            ${warning}
+                          </div>
+                        `;
+                      }
+
+                      const soc_m1 = num('sensor.marstek_m1_battery_state_of_charge', 0);
+                      const soc_m2 = num('sensor.marstek_m2_battery_state_of_charge', 0);
+                      const soc_m3 = num('sensor.marstek_m3_battery_state_of_charge', 0);
+                      const target = Math.round(num('input_number.house_battery_target_soc', 100));
+                      const socAvg = Math.round(((soc_m1 + soc_m2 + soc_m3) / 3) * 10) / 10;
+
+                      const ac_m1 = num('sensor.marstek_m1_ac_power', 0);
+                      const ac_m2 = num('sensor.marstek_m2_ac_power', 0);
+                      const ac_m3 = num('sensor.marstek_m3_ac_power', 0);
+
+                      const max_m1 = Math.round(num('number.marstek_m1_max_charge_power', MAX_W));
+                      const max_m2 = Math.round(num('number.marstek_m2_max_charge_power', MAX_W));
+                      const max_m3 = Math.round(num('number.marstek_m3_max_charge_power', MAX_W));
+
+                      const p1_l1 = num('sensor.p1_meter_vermogen_fase_1', 0);
+                      const p1_l2 = num('sensor.p1_meter_vermogen_fase_2', 0);
+                      const p1_l3 = num('sensor.p1_meter_vermogen_fase_3', 0);
+
+                      const anyOverload = p1_l1 > PHASE_CAP_HI || p1_l2 > PHASE_CAP_HI || p1_l3 > PHASE_CAP_HI;
+                      const anyThrottled = max_m1 < MAX_W || max_m2 < MAX_W || max_m3 < MAX_W;
+
+                      let guardBadge;
+                      if (anyOverload)       { const p = palette('red');   guardBadge = badge('⚠ Overload',       p.bg, p.fg); }
+                      else if (anyThrottled) { const p = palette('blue');  guardBadge = badge('◐ Plafond actief', p.bg, p.fg); }
+                      else                   { const p = palette('green'); guardBadge = badge('✓ OK',             p.bg, p.fg); }
+
+                      return `
+                        <div style="width:100%;">
+                          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+                            <div>
+                              <div style="font-size:15px; font-weight:800; color:var(--primary-text-color);">Batterijen per fase</div>
+                              <div style="font-size:10px; font-weight:600; color:var(--primary-text-color); opacity:0.7; margin-top:2px;">Gemiddelde SOC ${socAvg}% · Doel ${target}%</div>
+                            </div>
+                            ${guardBadge}
+                          </div>
+
+                          <div style="display:grid; grid-template-columns:1fr; gap:10px; width:100%;">
+                            ${combinedRow('M1', 'L1', soc_m1, ac_m1, p1_l1, max_m1, target)}
+                            ${combinedRow('M2', 'L2', soc_m2, ac_m2, p1_l2, max_m2, target)}
+                            ${combinedRow('M3', 'L3', soc_m3, ac_m3, p1_l3, max_m3, target)}
+                          </div>
+                        </div>
+                      `;
+                    ]]]
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        columns: 1
+        square: false
+        cards:
+          - type: entities
+            title: Router instellingen
+            show_header_toggle: false
+            entities:
+              - entity: input_select.house_battery_strategy
+                name: Strategie
+              - entity: input_number.house_battery_strategy_dynamic_cheapest_hrs
+                name: Dynamic cheapest hours
+              - type: divider
+              - entity: input_number.house_battery_target_soc
+                name: Doel-SOC
+            card_mod:
+              style: |-
+                ha-card {
+                  padding: 14px 16px;
+                  border-radius: 14px;
+                  border: 0.5px solid var(--divider-color);
+                  background: var(--card-background-color);
+                  box-shadow: var(--ha-card-box-shadow);
+                }
+
+                .card-header {
+                  padding: 0 0 12px 0;
+                  font-size: 15px;
+                  font-weight: 800;
+                  color: var(--primary-text-color);
+                  line-height: 1.2;
+                }
+
+                #states {
+                  padding: 0;
+                }
+      - type: grid
+        columns: 1
+        square: false
+        cards:
+          - type: entities
+            title: Timed vensters A
+            show_header_toggle: false
+            entities:
+              - entity: input_select.house_battery_strategy_timed_strat_a
+                name: Venster A actie
+              - entity: input_datetime.house_battery_strategy_timed_period_a1
+                name: Venster A start
+              - entity: input_datetime.house_battery_strategy_timed_period_a2
+                name: Venster A einde
+            state_color: false
+            card_mod:
+              style: |-
+                ha-card {
+                  padding: 14px 16px;
+                  border-radius: 14px;
+                  border: 0.5px solid var(--divider-color);
+                  background: var(--card-background-color);
+                  box-shadow: var(--ha-card-box-shadow);
+                }
+
+                .card-header {
+                  padding: 0 0 12px 0;
+                  font-size: 15px;
+                  font-weight: 800;
+                  color: var(--primary-text-color);
+                  line-height: 1.2;
+                }
+
+                #states {
+                  padding: 0;
+                }
+      - type: grid
+        cards:
+          - type: entities
+            title: Timed vensters B
+            show_header_toggle: false
+            entities:
+              - entity: input_select.house_battery_strategy_timed_strat_b
+                name: Venster B actie
+              - entity: input_datetime.house_battery_strategy_timed_period_b1
+                name: Venster B start
+              - entity: input_datetime.house_battery_strategy_timed_period_b2
+                name: Venster B einde
+            state_color: false
+            card_mod:
+              style: |-
+                ha-card {
+                  padding: 14px 16px;
+                  border-radius: 14px;
+                  border: 0.5px solid var(--divider-color);
+                  background: var(--card-background-color);
+                  box-shadow: var(--ha-card-box-shadow);
+                }
+
+                .card-header {
+                  padding: 0 0 12px 0;
+                  font-size: 15px;
+                  font-weight: 800;
+                  color: var(--primary-text-color);
+                  line-height: 1.2;
+                }
+
+                #states {
+                  padding: 0;
+                }
+    header:
+      layout: responsive
+      badges_position: bottom
+      badges_wrap: wrap
+    cards: []
+    footer: {}
+    dense_section_placement: true
+    max_columns: 3
+  - type: sections
+    max_columns: 1
+    title: Frank Energie
+    path: frank-energie
+    icon: mdi:currency-eur
+    sections:
+      - type: grid
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:apexcharts-card
+                graph_span: 14h
+                span:
+                  start: hour
+                  offset: '-2h'
+                now:
+                  show: true
+                  label: Nu
+                header:
+                  show: true
+                  title: Energieprijs per uur (€/kWh)
+                  show_states: false
+                  colorize_states: true
+                experimental:
+                  color_threshold: true
+                apex_config:
+                  chart:
+                    height: 400
+                    animations:
+                      enabled: true
+                      easing: easeinout
+                      speed: 2000
+                      animateGradually:
+                        enabled: true
+                        delay: 500
+                  plotOptions:
+                    bar:
+                      columnWidth: 92%
+                  xaxis:
+                    type: datetime
+                    labels:
+                      datetimeUTC: false
+                  annotations:
+                    yaxis:
+                      - 'y': 0
+                        strokeDashArray: 7
+                        borderColor: '#000000'
+                        borderWidth: 1
+                        opacity: 0.5
+                  tooltip:
+                    shared: true
+                    intersect: false
+                    followCursor: true
+                    x:
+                      format: HH:mm
+                    custom: >
+                      EVAL:function({ series, seriesIndex, dataPointIndex, w })
+                      {
+                        const rawTime = new Date(w.globals.seriesX[0][dataPointIndex]);
+                        const time = new Date(rawTime.getTime() - (30 * 60 * 1000));
+                        const hours = time.getHours().toString().padStart(2, '0');
+                        const minutes = time.getMinutes().toString().padStart(2, '0');
+                        const allIn = series[0] !== undefined && series[0][dataPointIndex] !== undefined
+                          ? '€ ' + Number(series[0][dataPointIndex]).toFixed(3)
+                          : '-';
+                        const btw = series[1] !== undefined && series[1][dataPointIndex] !== undefined
+                          ? '€ ' + Number(series[1][dataPointIndex]).toFixed(3)
+                          : '-';
+                        return '<div style="padding:8px;font-size:13px;">' +
+                          '<div style="margin-bottom:4px;font-weight:bold;">' + hours + ':' + minutes + '</div>' +
+                          '<div><span style="color:#f5a623;">⬤</span> All-in Prijs: <b>' + allIn + '</b></div>' +
+                          '<div><span style="color:#bf5fffe6;">⬤</span> Prijs Incl. BTW: <b>' + btw + '</b></div>' +
+                          '</div>';
+                      }
+                  legend:
+                    show: true
+                yaxis:
+                  - decimals: 3
+                    max: '|+0.10|'
+                    apex_config:
+                      forceNiceScale: true
+                series:
+                  - entity: >-
+                      sensor.frank_energie_prijzen_huidige_elektriciteitsprijs_all_in
+                    name: All-in Prijs
+                    type: column
+                    stroke_width: 1
+                    float_precision: 3
+                    opacity: 1
+                    show:
+                      legend_value: false
+                    color_threshold:
+                      - value: 0
+                        color: '#4473ff'
+                      - value: 0.19
+                        color: '#4473cf'
+                      - value: 0.2
+                        color: '#99ff00'
+                      - value: 0.25
+                        color: '#6fff00'
+                      - value: 0.26
+                        color: '#1aff00'
+                      - value: 0.27
+                        color: '#00ee00'
+                      - value: 0.28
+                        color: '#00bb00'
+                      - value: 0.29
+                        color: '#008000'
+                      - value: 0.3
+                        color: '#eaff00'
+                      - value: 0.31
+                        color: '#ffff00'
+                      - value: 0.32
+                        color: '#ffc40c'
+                      - value: 0.33
+                        color: '#ff8c00'
+                      - value: 0.35
+                        color: '#ff4500'
+                      - value: 0.375
+                        color: '#ff0000'
+                      - value: 0.4
+                        color: '#df0000'
+                      - value: 0.425
+                        color: '#af0000'
+                      - value: 0.45
+                        color: '#8b0000'
+                    data_generator: |
+                      const prices = entity.attributes?.prices || [];
+                      return prices
+                        .map((record) => {
+                          const start = new Date(record.from).getTime();
+                          const x = start + (30 * 60 * 1000);
+                          const y = Number(String(record.price).replace(',', '.'));
+                          return [x, y];
+                        })
+                        .filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+                  - entity: >-
+                      sensor.frank_energie_prijzen_huidige_elektriciteit_btw_prijs
+                    name: Prijs Incl. BTW
+                    type: line
+                    color: rgba(191,95,255,0.9)
+                    stroke_width: 2
+                    curve: smooth
+                    float_precision: 3
+                    show:
+                      legend_value: false
+                    data_generator: |
+                      const prices = entity.attributes?.prices || [];
+                      return prices
+                        .map((record) => {
+                          const start = new Date(record.from).getTime();
+                          const x = start + (30 * 60 * 1000);
+                          const y = Number(String(record.price).replace(',', '.'));
+                          return [x, y];
+                        })
+                        .filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+          - type: custom:apexcharts-card
+            graph_span: 32h
+            span:
+              start: hour
+              offset: '-2h'
+            now:
+              show: true
+              label: Nu
+            header:
+              show: true
+              title: Energieprijs per uur (€/kWh)
+              show_states: false
+              colorize_states: true
+            experimental:
+              color_threshold: true
+            apex_config:
+              chart:
+                height: 400
+                animations:
+                  enabled: true
+                  easing: easeinout
+                  speed: 2000
+                  animateGradually:
+                    enabled: true
+                    delay: 500
+              plotOptions:
+                bar:
+                  columnWidth: 92%
+              xaxis:
+                type: datetime
+                labels:
+                  datetimeUTC: false
+              annotations:
+                yaxis:
+                  - 'y': 0
+                    strokeDashArray: 7
+                    borderColor: '#000000'
+                    borderWidth: 1
+                    opacity: 0.5
+              tooltip:
+                shared: true
+                intersect: false
+                followCursor: true
+                x:
+                  format: HH:mm
+                custom: |
+                  EVAL:function({ series, seriesIndex, dataPointIndex, w }) {
+                    const rawTime = new Date(w.globals.seriesX[0][dataPointIndex]);
+                    const time = new Date(rawTime.getTime() - (30 * 60 * 1000));
+                    const hours = time.getHours().toString().padStart(2, '0');
+                    const minutes = time.getMinutes().toString().padStart(2, '0');
+                    const allIn = series[0] !== undefined && series[0][dataPointIndex] !== undefined
+                      ? '€ ' + Number(series[0][dataPointIndex]).toFixed(3)
+                      : '-';
+                    const btw = series[1] !== undefined && series[1][dataPointIndex] !== undefined
+                      ? '€ ' + Number(series[1][dataPointIndex]).toFixed(3)
+                      : '-';
+                    return '<div style="padding:8px;font-size:13px;">' +
+                      '<div style="margin-bottom:4px;font-weight:bold;">' + hours + ':' + minutes + '</div>' +
+                      '<div><span style="color:#f5a623;">⬤</span> All-in Prijs: <b>' + allIn + '</b></div>' +
+                      '<div><span style="color:#bf5fffe6;">⬤</span> Prijs Incl. BTW: <b>' + btw + '</b></div>' +
+                      '</div>';
+                  }
+              legend:
+                show: true
+            yaxis:
+              - decimals: 3
+                max: '|+0.10|'
+                apex_config:
+                  forceNiceScale: true
+            series:
+              - entity: >-
+                  sensor.frank_energie_prijzen_huidige_elektriciteitsprijs_all_in
+                name: All-in Prijs
+                type: column
+                stroke_width: 1
+                float_precision: 3
+                opacity: 1
+                show:
+                  legend_value: false
+                color_threshold:
+                  - value: 0
+                    color: '#4473ff'
+                  - value: 0.19
+                    color: '#4473cf'
+                  - value: 0.2
+                    color: '#99ff00'
+                  - value: 0.25
+                    color: '#6fff00'
+                  - value: 0.26
+                    color: '#1aff00'
+                  - value: 0.27
+                    color: '#00ee00'
+                  - value: 0.28
+                    color: '#00bb00'
+                  - value: 0.29
+                    color: '#008000'
+                  - value: 0.3
+                    color: '#eaff00'
+                  - value: 0.31
+                    color: '#ffff00'
+                  - value: 0.32
+                    color: '#ffc40c'
+                  - value: 0.33
+                    color: '#ff8c00'
+                  - value: 0.35
+                    color: '#ff4500'
+                  - value: 0.375
+                    color: '#ff0000'
+                  - value: 0.4
+                    color: '#df0000'
+                  - value: 0.425
+                    color: '#af0000'
+                  - value: 0.45
+                    color: '#8b0000'
+                data_generator: |
+                  const prices = entity.attributes?.prices || [];
+                  return prices
+                    .map((record) => {
+                      const start = new Date(record.from).getTime();
+                      const x = start + (30 * 60 * 1000);
+                      const y = Number(String(record.price).replace(',', '.'));
+                      return [x, y];
+                    })
+                    .filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+              - entity: sensor.frank_energie_prijzen_huidige_elektriciteit_btw_prijs
+                name: Prijs Incl. BTW
+                type: line
+                color: rgba(191,95,255,0.9)
+                stroke_width: 2
+                curve: smooth
+                float_precision: 3
+                show:
+                  legend_value: false
+                data_generator: |
+                  const prices = entity.attributes?.prices || [];
+                  return prices
+                    .map((record) => {
+                      const start = new Date(record.from).getTime();
+                      const x = start + (30 * 60 * 1000);
+                      const y = Number(String(record.price).replace(',', '.'));
+                      return [x, y];
+                    })
+                    .filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+          - type: custom:apexcharts-card
+            graph_span: 24h
+            span:
+              start: hour
+              offset: '-8h'
+            now:
+              show: true
+              label: Nu
+            header:
+              show: true
+              title: Zonne-forecast + energieprijs
+              show_states: false
+              colorize_states: true
+            experimental:
+              color_threshold: true
+            apex_config:
+              chart:
+                height: 400
+                animations:
+                  enabled: true
+                  easing: easeinout
+                  speed: 2000
+                  animateGradually:
+                    enabled: true
+                    delay: 500
+              xaxis:
+                type: datetime
+                labels:
+                  datetimeUTC: false
+              stroke:
+                curve: smooth
+              tooltip:
+                shared: true
+                intersect: false
+                followCursor: true
+                x:
+                  format: HH:mm
+                custom: |
+                  EVAL:function({ series, seriesIndex, dataPointIndex, w }) {
+                    const currentX = w.globals.seriesX?.[seriesIndex]?.[dataPointIndex];
+                    const time = currentX ? new Date(currentX) : null;
+                    const hours = time ? time.getHours().toString().padStart(2, '0') : '--';
+                    const minutes = time ? time.getMinutes().toString().padStart(2, '0') : '--';
+
+                    function getClosestValue(targetSeriesIndex, targetX) {
+                      const xs = w.globals.seriesX?.[targetSeriesIndex] || [];
+                      const ys = w.globals.series?.[targetSeriesIndex] || [];
+                      if (!xs.length || !ys.length || targetX == null) return null;
+
+                      let bestIdx = 0;
+                      let bestDiff = Math.abs(xs[0] - targetX);
+
+                      for (let i = 1; i < xs.length; i++) {
+                        const diff = Math.abs(xs[i] - targetX);
+                        if (diff < bestDiff) {
+                          bestDiff = diff;
+                          bestIdx = i;
+                        }
+                      }
+                      return ys[bestIdx] ?? null;
+                    }
+
+                    const nettoVal  = getClosestValue(0, currentX);
+                    const baseline  = 0.14;
+                    const allInVal  = getClosestValue(1, currentX);
+                    const btwVal    = getClosestValue(2, currentX);
+
+                    const netto  = nettoVal  !== null ? Number(nettoVal).toFixed(2)  + ' kWh' : '-';
+                    const allIn  = allInVal  !== null ? '€ ' + Number(allInVal).toFixed(3)    : '-';
+                    const btw    = btwVal    !== null ? '€ ' + Number(btwVal).toFixed(3)      : '-';
+                    const base   = baseline.toFixed(2) + ' kWh';
+
+                    return '<div style="padding:8px;font-size:13px;">' +
+                      '<div style="margin-bottom:6px;font-weight:bold;">' + hours + ':' + minutes + '</div>' +
+                      '<div style="margin-bottom:4px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;">PV</div>' +
+                      '<div><span style="color:#2ecc71;">⬤</span> Netto overschot: <b>' + netto + '</b></div>' +
+                      '<div><span style="color:#e74c3c;">⬤</span> Baseline: <b>'        + base  + '</b></div>' +
+                      '<div style="margin-top:6px;margin-bottom:4px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;">Prijs</div>' +
+                      '<div><span style="color:#4473ff;">⬤</span> All-in: <b>'    + allIn + '</b></div>' +
+                      '<div><span style="color:#bf5fff;">⬤</span> Incl. BTW: <b>' + btw   + '</b></div>' +
+                      '</div>';
+                  }
+              annotations:
+                yaxis:
+                  - 'y': 0.14
+                    borderColor: '#e74c3c'
+                    strokeDashArray: 7
+                    label:
+                      text: Baseline 0.14 kWh
+                      position: left
+                      offsetX: 80
+                      style:
+                        background: rgba(0,0,0,0.7)
+                        color: '#fff'
+              legend:
+                show: true
+            yaxis:
+              - id: energy
+                decimals: 2
+                min: 0
+                apex_config:
+                  title:
+                    text: kWh
+                  forceNiceScale: true
+              - id: price
+                opposite: true
+                decimals: 3
+                apex_config:
+                  title:
+                    text: €/kWh
+                  forceNiceScale: true
+            series:
+              - entity: sensor.solcast_pv_forecast_voorspelling_vandaag
+                name: Netto overschot
+                type: area
+                unit: kWh
+                yaxis_id: energy
+                stroke_width: 1
+                float_precision: 2
+                opacity: 0.25
+                show:
+                  legend_value: false
+                data_generator: |
+                  const baselineKwh = 0.14;
+                  const forecast = entity.attributes.detailedForecast || [];
+                  return forecast.map((item) => [
+                    new Date(item.period_start).getTime(),
+                    (item.pv_estimate || 0) - baselineKwh
+                  ]);
+              - entity: >-
+                  sensor.frank_energie_prijzen_huidige_elektriciteitsprijs_all_in
+                name: All-in prijs
+                type: line
+                unit: €/kWh
+                yaxis_id: price
+                stroke_width: 2
+                float_precision: 3
+                opacity: 1
+                show:
+                  legend_value: false
+                color_threshold:
+                  - value: 0
+                    color: '#4473ff'
+                  - value: 0.2
+                    color: '#2ecc71'
+                  - value: 0.3
+                    color: '#f39c12'
+                  - value: 0.4
+                    color: '#e74c3c'
+                data_generator: |
+                  const prices = entity.attributes?.prices || [];
+                  return prices
+                    .map((record) => {
+                      const start = new Date(record.from).getTime();
+                      const x = start + (30 * 60 * 1000);
+                      const y = Number(String(record.price).replace(',', '.'));
+                      return [x, y];
+                    })
+                    .filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+              - entity: sensor.frank_energie_prijzen_huidige_elektriciteit_btw_prijs
+                name: Prijs incl. BTW
+                type: line
+                unit: €/kWh
+                yaxis_id: price
+                color: rgba(191,95,255,0.9)
+                stroke_width: 2
+                float_precision: 3
+                show:
+                  legend_value: false
+                data_generator: |
+                  const prices = entity.attributes?.prices || [];
+                  return prices
+                    .map((record) => {
+                      const start = new Date(record.from).getTime();
+                      const x = start + (30 * 60 * 1000);
+                      const y = Number(String(record.price).replace(',', '.'));
+                      return [x, y];
+                    })
+                    .filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+    cards: []
+    header:
+      layout: responsive
+      badges_position: bottom
+      badges_wrap: wrap
+    footer:
+      card:
+        type: custom:navbar-card
+        routes:
+          - icon: mdi:home-group
+            label: Dashboard
+            url: /dashboard-kiosk/0
+            badge:
+              show: false
+          - icon: mdi:battery-high
+            label: Home Batterijen
+            url: /home-battery/home-battery-control
+            popup:
+              - icon: mdi:cog-outline
+                label: ''
+                url: /home-battery/advanced-settings
+              - icon: mdi:timer-refresh-outline
+                label: ''
+                url: /home-battery/3
+            badge:
+              show: false
+            hold_action:
+              action: open-popup
+          - icon: mdi:currency-eur
+            label: Frank Energie prijzen
+            url: /marstek-pv-add-on/frank-energie
+          - icon: mdi:lightning-bolt
+            label: Energie
+            url: /energy
+          - icon: mdi:air-conditioner
+            label: Klimaat
+            url: /dashboard-kiosk/Airco
+          - icon: mdi:air-filter
+            label: Luchtkwaliteit
+            url: /dashboard-kiosk/air-quality2
+          - icon: mdi:dots-horizontal
+            label: More
+            popup:
+              - icon: mdi:cog
+                url: /config/dashboard
+              - icon: mdi:hammer
+                url: /developer-tools/yaml
+              - icon: mdi:power
+                tap_action:
+                  action: call-service
+                  confirmation:
+                    text: Are you sure you want to restart Home Assistant?
+                  service: homeassistant.restart
+                  service_data: {}
+              - icon: mdi:restart
+                label: ''
+                url: ''
+            tap_action:
+              action: open-popup
+        haptic:
+          url: false
+        media_player:
+          album_cover_background: false
+        layout:
+          reflect_child_state: false
+          auto_padding:
+            enabled: true
+        desktop:
+          position: left
+        mobile:
+          mode: docked
+        kiosk_mode:
+          user_settings:
+            - users:
+                - kiosk
+              hide_header: true
+              hide_sidebar: true
